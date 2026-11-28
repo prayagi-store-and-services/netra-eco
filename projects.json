@@ -77,7 +77,7 @@
       "privacy": "../../legal/privacy-player.html",
       "minAndroid": "8.0",
       "releaseInfo": [
-        "v1.1.21: optional usage reporting requires explicit opt-in. Track-dialog lifecycle, audio-only labels, About and release metadata were checked with automated tests and rendered emulator screens.",
+        "v1.1.23: a new info panel on the player shows what was loaded - file name, container hint, tracks and codecs - and the last playback error in plain words, fully on the device; a compatibility guide lists container and codec support with evidence labels. v1.1.22: the Jay Mata Di greeting voice now skips while media is playing instead of interrupting it.",
         "Crash reports show their text and destination before a user-tap send through FormSubmit HTTPS. File-level end-to-end encryption is not implemented. Physical-phone, TV, Bluetooth and battery acceptance have not been verified."
       ]
     },
