@@ -6,7 +6,7 @@ function mk(tag,css,txt){var e=document.createElement(tag);if(css)e.style.cssTex
 function ok(id){return /^[A-Za-z0-9_-]{6,20}$/.test(String(id||""))}
 function card(v){
  var f=mk("figure","margin:0;background:var(--card2,#211b40);border:1px solid var(--line,#3b3366);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px");
- var area=mk("div","aspect-ratio:9/16;max-height:420px;display:flex;align-items:center;justify-content:center;background:#000;border-radius:8px;overflow:hidden");
+ var area=mk("div","aspect-ratio:9/16;max-height:420px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1a2547,#0b1126);border-radius:8px;overflow:hidden");
  if(v.source==="youtube"){
   var b=mk("button","padding:12px 18px;border-radius:999px;border:0;background:#2ecc71;color:#06210f;font-weight:700;cursor:pointer","\u25B6 Play here");
   b.type="button";b.setAttribute("aria-label","\u25B6 Play here: "+v.title);

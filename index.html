@@ -102,12 +102,41 @@ nav a{flex:none;scroll-snap-align:start}
 dl{grid-template-columns:96px 1fr}
 section{padding:14px;margin:12px 0}
 }
+
+/* 28 Nov 2026 design layer: Netra editorial typography + card rhythm (owner's frontend-quality direction).
+   Colour stays on the CSS variables so festival themes keep working. One bold move: Rozha One display type
+   (self-hosted, OFL, Devanagari + Latin) for the masthead and section titles; everything else stays quiet. */
+@font-face{font-family:'Rozha One';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/rozha-one-devanagari.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF4,U+1CF7-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B0A}
+@font-face{font-family:'Rozha One';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/rozha-one-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+.hero h1,section h2,#apps h2{font-family:'Rozha One',Georgia,'Times New Roman',serif;font-weight:400}
+.hero h1 em{color:inherit}
+.hero h1{line-height:1.08;letter-spacing:0}
+#tagline{font-family:'Rozha One',Georgia,serif;font-weight:400}
+.hero .sub{max-width:56ch;margin:8px auto 0}
+.hero .chips span{background:transparent}
+section h2{font-size:1.42rem;line-height:1.2}
+#apps h2{font-size:1.28rem;margin:2px 0 6px}
+section{scroll-margin-top:130px}
+/* App cards: equal height, actions pinned to the bottom, description walls clamped */
+#apps section{display:flex;flex-direction:column}
+#apps .app{flex:1}
+#apps .app>div{display:flex;flex-direction:column;flex:1;min-width:0}
+#apps .app dl{flex:1}
+#apps .app>div>div:nth-of-type(2){display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#apps section>p{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+#apps .app p.sub{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+/* Touch targets and type colour */
+nav a,.btn,.go{min-height:44px;display:inline-flex;align-items:center}
+.type{color:var(--accent)}
+/* Video tiles: quiet gradient instead of dead black while the poster loads */
+.vidgrid video{background:linear-gradient(160deg,#1a2547,#0b1126)}
+@media (max-width:720px){section h2{font-size:1.3rem}}
 </style>
 </head>
 <body itemscope itemtype="https://schema.org/WebSite" itemid="https://prayagi-store-and-services.github.io/netra-eco/#website">
 <header class="top"><img src="logo.svg" alt="Netra Ecosystem logo"><b>Netra Ecosystem</b><span class="sp"></span><span id="liveclock"></span></header>
 <section id="festbar" class="festbar" aria-label="Festival greeting" hidden></section>
-<section class="hero" aria-label="Welcome"><div class="welcome">Welcome to</div><h1>Netra <em>Ecosystem</em></h1><div class="kick" id="tagline">Ek parivaar, kai projects - Netra by Prayagi Team</div><div class="sub">Smart apps for a safer, smarter and better life. Developer: Deepak Kushwaha | Prayagraj, India</div><p style="margin:16px 0 0"><a class="btn" id="eco-dl-hero" href="https://github.com/prayagi-store-and-services/netra-eco-app/releases/latest/download/app-release.apk">Download Netra Ecosystem APK</a></p><div class="chips"><span>Netra by Prayagi Team</span><span>Made in Prayagraj</span><span>Real data only</span></div><a id="eco-fab" href="https://github.com/prayagi-store-and-services/netra-eco-app/releases/latest/download/app-release.apk" aria-label="Download Netra Ecosystem APK" title="Download Netra Ecosystem APK" style="position:fixed;right:14px;bottom:76px;z-index:9999;background:#157347;color:#fff;font:700 14px system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)">&#11015; APK</a></section>
+<section class="hero" aria-label="Welcome"><h1>Netra <em>Ecosystem</em></h1><div class="kick" id="tagline">Ek parivaar, kai projects - Netra by Prayagi Team</div><div class="sub">Smart apps for a safer, smarter and better life. Developer: Deepak Kushwaha | Prayagraj, India</div><p style="margin:16px 0 0"><a class="btn" id="eco-dl-hero" href="https://github.com/prayagi-store-and-services/netra-eco-app/releases/latest/download/app-release.apk">Download Netra Ecosystem APK</a></p><div class="chips"><span>Netra by Prayagi Team</span><span>Made in Prayagraj</span><span>Real data only</span></div><a id="eco-fab" href="https://github.com/prayagi-store-and-services/netra-eco-app/releases/latest/download/app-release.apk" aria-label="Download Netra Ecosystem APK" title="Download Netra Ecosystem APK" style="position:fixed;right:14px;bottom:76px;z-index:9999;background:#157347;color:#fff;font:700 14px system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)">&#11015; APK</a></section>
 <nav id="nav"></nav>
 <main>
 <meta itemprop="name" content="Netra Ecosystem">
