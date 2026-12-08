@@ -131,6 +131,46 @@ nav a,.btn,.go{min-height:44px;display:inline-flex;align-items:center}
 /* Video tiles: quiet gradient instead of dead black while the poster loads */
 .vidgrid video{background:linear-gradient(160deg,#1a2547,#0b1126)}
 @media (max-width:720px){section h2{font-size:1.3rem}}
+
+/* Professional adaptive design system: follows the visitor's OS appearance preference. */
+:root{color-scheme:dark;--bg:#0b1422;--card:#111f31;--card2:#192b40;--line:#2a4058;--text:#e8eff6;--mute:#a8b8c8;--accent:#35b8c8;--accent2:#4b9bd6}
+@media(prefers-color-scheme:light){
+ :root{color-scheme:light;--bg:#f3f6fa;--card:#fff;--card2:#edf2f7;--line:#d7e0ea;--text:#172638;--mute:#5c6d7e;--accent:#087f91;--accent2:#236ba5}
+ body{background:radial-gradient(1000px 360px at 50% -180px,rgba(8,127,145,.10),transparent),var(--bg)}
+ .top{background:rgba(255,255,255,.92);box-shadow:0 2px 14px rgba(20,40,60,.07)}
+ nav{background:rgba(243,246,250,.94)}
+ #apps section{background:var(--card)}
+ .btn{color:#fff;background:var(--accent);box-shadow:0 4px 12px rgba(8,127,145,.15)}
+ .btn.alt{color:var(--text);background:transparent;border-color:var(--line)}
+}
+body{line-height:1.6}
+.top{padding:14px clamp(16px,4vw,36px)}
+main{width:min(1180px,100% - 32px);padding-bottom:56px}
+.hero{border:1px solid var(--line);border-radius:24px;margin:22px 0;padding:clamp(28px,6vw,64px) 20px;background:linear-gradient(145deg,color-mix(in srgb,var(--card) 94%,var(--accent) 6%),var(--card))}
+.hero .welcome{font-size:1rem}.hero .kick{font-size:1.05rem;font-weight:650}
+.hero .chips span{border-radius:999px}
+section{border-radius:18px;padding:clamp(16px,3vw,24px)}
+#apps{align-items:stretch}
+#apps section{height:100%;display:flex;flex-direction:column;gap:8px}
+.app{min-width:0}.app>div{min-width:0}
+.btn{font-size:.92rem}
+button,input,textarea,select{font:inherit}
+a,button,input,textarea,select{touch-action:manipulation}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+@media(max-width:720px){
+ .top{position:relative}
+ nav{position:static;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding:10px 14px}
+ nav a{flex:none}
+ main{width:calc(100% - 24px);padding-left:0;padding-right:0}
+ .hero{margin:14px 0;padding:30px 16px}
+ #apps{grid-template-columns:1fr}
+ #apps section{padding:16px}
+ .app{flex-direction:row;align-items:flex-start}
+ .app img{width:56px;height:56px}
+ dl{grid-template-columns:104px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body itemscope itemtype="https://schema.org/WebSite" itemid="https://prayagi-store-and-services.github.io/netra-eco/#website">
@@ -326,6 +366,6 @@ ra.addEventListener("submit",function(e){e.preventDefault();
 <script src="roadmap.js"></script>
 <script src="eco-promo.js"></script>
 <script src="downloads.js" data-repo="prayagi-store-and-services/netra-eco-app" data-name="Netra Ecosystem" data-mode="rewrite"></script>
-<script>(function(){if(Date.now()<new Date(2026,9,11,0,0,0).getTime())return;var s=document.documentElement.style;[["--bg","#0f0b1e"],["--card","#171230"],["--card2","#211b40"],["--line","#3b3366"],["--text","#ede7f6"],["--mute","#cfc5e8"],["--accent","#ffb74d"]].forEach(function(p){s.setProperty(p[0],p[1])})})();</script>
+
 <script src="analytics.js?v=20261103-privacyfix" defer></script></body>
 </html>
