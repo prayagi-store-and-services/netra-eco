@@ -56,3 +56,21 @@ assert(!catalogRender.includes('coming-soon-apps'));
 assert(!html.includes('src="docs/videos/coming-'));
 assert(html.includes('<script src="roadmap.js"></script>'));
 assert(html.includes('Future plans are separate from current apps'));
+
+// Audio stories section and page (Pocket FM series by the developer).
+const stories = fs.readFileSync('stories/index.html', 'utf8');
+assert(stories.includes(`<link rel="canonical" href="${base}stories/">`));
+assert(html.includes('href="stories/"') && /<section id="stories"/.test(html));
+assert(fs.readFileSync('sitemap.xml', 'utf8').includes(base + 'stories/'));
+assert(llms.includes(base + 'stories/'));
+const ld = JSON.parse(stories.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const series = ld['@graph'].filter(n => n['@type'] === 'CreativeWorkSeries');
+assert.equal(series.length, 3);
+for (const s of series) {
+  assert(s.url.startsWith('https://pocketfm.com/show/'));
+  assert(stories.includes(`href="${s.url}"`), 'Visible link matches structured data: ' + s.name);
+  assert(stories.includes(s.name), 'Visible name matches structured data: ' + s.name);
+}
+assert(!/\b(?:\+?91[- ]?)?[6-9]\d{9}\b/.test(stories), 'No mobile number on the stories page');
+assert(!/<meta[^>]+name="robots"[^>]+noindex/i.test(stories));
+console.log('PASS audio stories page, JSON-LD matches visible content, sitemap and llms.txt entries');
