@@ -42,10 +42,35 @@ check "apex home" "$BASE/" ""
 # Apps Script backend health (read-only, side-effect-free default doGet)
 check "apps-script health" "https://script.google.com/macros/s/AKfycbyAJG3ci-kniagsih7BXHpAPTk5h0-zKujN3Bu2VDyz5yh5fYNRor8GuVGedH1HdPmw/exec" '"ok":true'
 # App update feeds: latest release must carry a parseable latest.json with the fields the updater needs
+# GitHub API calls use the workflow token when one is available (5000 requests/hour
+# instead of the shared 60/hour anonymous budget) and every response is checked for
+# its HTTP status, so an API error or rate limit can never be reported as a missing
+# release asset. Both are detection only; nothing is written or retried.
+api_get() { # url -> prints body, exits non-zero with the status on a non-200
+  local out code
+  if [ -n "${GH_TOKEN:-}" ]; then
+    out=$(curl -sS -m 20 -w '\n%{http_code}' -H "Authorization: Bearer $GH_TOKEN" \
+      -H "Accept: application/vnd.github+json" "$1" 2>/dev/null)
+  else
+    out=$(curl -sS -m 20 -w '\n%{http_code}' -H "Accept: application/vnd.github+json" "$1" 2>/dev/null)
+  fi
+  code=$(printf '%s' "$out" | tail -n1)
+  API_BODY=$(printf '%s' "$out" | sed '$d')
+  API_CODE="$code"
+  [ "$code" = "200" ]
+}
+
 for repo in netra-hub KBC prayagi-Privacy- netra-eco-app netra-player netra-trikaal; do
-  url=$(curl -s -m 20 "https://api.github.com/repos/$ORG/$repo/releases/latest" | jq -r '.assets[]? | select(.name=="latest.json") | .browser_download_url' | head -n1)
+  if ! api_get "https://api.github.com/repos/$ORG/$repo/releases/latest"; then
+    FAIL="$FAIL\n- $repo latest release: GitHub API error (HTTP $API_CODE; not a missing asset)"
+    continue
+  fi
+  url=$(printf '%s' "$API_BODY" | jq -r '.assets[]? | select(.name=="latest.json") | .browser_download_url' | head -n1)
   [ -z "$url" ] && { FAIL="$FAIL\n- $repo latest.json: not found on latest release"; continue; }
-  j=$(curl -sL -m 20 "$url")
+  dl=$(curl -sSL -m 20 -w '\n%{http_code}' "$url" 2>/dev/null)
+  dlcode=$(printf '%s' "$dl" | tail -n1)
+  j=$(printf '%s' "$dl" | sed '$d')
+  [ "$dlcode" = "200" ] || { FAIL="$FAIL\n- $repo latest.json: download failed (HTTP $dlcode; $url)"; continue; }
   printf '%s' "$j" | jq -e '.versionName and .versionCode and .sha256 and .size' >/dev/null 2>&1 || FAIL="$FAIL\n- $repo latest.json: missing required fields ($url)"
 done
 if [ -n "$FAIL" ]; then
