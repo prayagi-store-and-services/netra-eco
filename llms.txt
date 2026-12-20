@@ -15,6 +15,9 @@
 - [Netra Privacy Guard](https://prayagi-store-and-services.github.io/netra-eco/app/privacy/)
 - [Netra Trikaal](https://prayagi-store-and-services.github.io/netra-eco/app/trikaal/)
 
+## Audio stories
+- [Audio stories by Deepak Kushwaha](https://prayagi-store-and-services.github.io/netra-eco/stories/): three Hindi fictional audio series on Pocket FM, with official listening links.
+
 ## Privacy and data
 - [Legal and data](https://prayagi-store-and-services.github.io/netra-eco/legal/): app privacy policies and data safety information.
 
