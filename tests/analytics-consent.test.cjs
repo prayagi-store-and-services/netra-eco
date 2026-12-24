@@ -21,3 +21,22 @@ for(const [saved,action,count] of [[null,null,0],['no',null,0],[null,'No thanks'
  if(r.nodes.length)assert.equal(r.nodes[0].children[0].children[0].href,'https://prayagi-store-and-services.github.io/netra-eco/legal/data-safety.html');
 }
 console.log('PASS fresh/accept/decline/returning consent, absolute privacy URL, no Clarity on any page (including future forms)');
+
+// counter.js must not send the GoatCounter pageview beacon without the saved consent.
+{
+ const counter=readFileSync('counter.js','utf8');
+ function beacon(saved,dnt){
+  const hits=[];
+  function Image(){this.src='';hits.push(this);}
+  const store={netra_analytics_consent:saved};
+  const context={window:{},document:{title:'t'},location:{pathname:'/p',referrer:''},navigator:{doNotTrack:dnt||'0'},
+   localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v},Image,encodeURIComponent,Math,Date,Promise,console};
+  vm.runInNewContext(counter,context);
+  return hits.filter(h=>/goatcounter/.test(h.src)).length;
+ }
+ assert.equal(beacon(null),0,'no beacon without a saved choice');
+ assert.equal(beacon('no'),0,'no beacon after No thanks');
+ assert.equal(beacon('yes'),1,'one beacon after Accept');
+ assert.equal(beacon('yes','1'),0,'Do Not Track still wins over a saved yes');
+}
+console.log('PASS counter beacon follows the same consent, and never overrides Do Not Track');
