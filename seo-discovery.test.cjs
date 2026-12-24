@@ -39,6 +39,12 @@ assert.equal(guardianRelease.download, guardian.download);
 assert(fs.readFileSync('sitemap.xml', 'utf8').includes(base + 'app/guardian/'));
 assert(fs.readFileSync('app/guardian/index.html', 'utf8').includes(guardian.download));
 
+// Every privacy policy the site hosts must be listed in the sitemap.
+const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+for (const file of fs.readdirSync('legal').filter((f) => f.startsWith('privacy-') && f.endsWith('.html'))) {
+  assert(sitemap.includes(base + 'legal/' + file), 'Privacy policy missing from sitemap: ' + file);
+}
+
 assert.equal(guardianRelease.publishedAt, '2026-11-19T18:24:31Z');
 assert(fs.readFileSync('netra-site.js', 'utf8').includes('published_at:x.publishedAt||null'));
 
