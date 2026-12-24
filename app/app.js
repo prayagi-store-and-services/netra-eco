@@ -17,6 +17,21 @@
     return fetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
 
+  // Download integrity: the site only offers a file the repo can vouch for.
+  // data/download-integrity.json is generated from the bytes this site serves, and a served
+  // file whose SHA-256 does not match its release record is blocked, never offered.
+  function loadIntegrity() {
+    return fetchJSON("../../data/download-integrity.json", { ttlMs: 300000 }).then(function (d) {
+      return d && d.schema === 1 ? d : null;
+    });
+  }
+  function pauseDownload(button, box, message) {
+    if (button) { button.removeAttribute("href"); button.setAttribute("aria-disabled", "true"); button.textContent = "Download paused"; }
+    if (box) box.textContent = message;
+    currentSha = "";
+    if (copyBtn) copyBtn.hidden = true;
+  }
+
   // Hydrate resilient icon image if data-icon is present
   var iconWrap = m.querySelector(".app-icon");
   if (iconWrap && iconSrc) {
@@ -67,24 +82,28 @@
     return;
   }
 
-  // Human Safety has no latest/history fallback. Fail closed until this exact asset verifies.
+  // Human Safety has no latest/history fallback. The approved tag, size and digest come from
+  // data/download-integrity.json, so this page and the home card cannot pin different versions.
   if (repo === "prayagi-store-and-services/netra-hub") {
     var hubDl = document.getElementById("dl"), hubMeta = document.getElementById("meta");
-    hubDl.removeAttribute("href"); hubDl.setAttribute("aria-disabled", "true"); hubDl.textContent = "Download temporarily paused";
-    hubMeta.textContent = "Checking v1.5.12 release. Download stays paused if verification fails.";
-    function validHubRelease(x) {
-      if (!x || x.tag_name !== "v1.5.12" || x.draft || x.prerelease || !x.published_at || isNaN(Date.parse(x.published_at))) return null;
-      return (x.assets || []).filter(function (a) { return a.name === "app-release.apk" && a.state === "uploaded" && a.size === 4472058 && a.digest === "sha256:7a4d1a52fc215727a593afa7597849996779f82d22319b45491a106bbadae21b" && a.browser_download_url === "https://github.com/prayagi-store-and-services/netra-hub/releases/download/v1.5.12/app-release.apk"; })[0] || null;
-    }
-    fetchJSON("https://api.github.com/repos/" + repo + "/releases/tags/v1.5.12", { force: true }).then(function (x) {
-      var a = validHubRelease(x); if (!a) throw 0;
-      var sha = a.digest.slice(7);
-      hubDl.href = a.browser_download_url; hubDl.removeAttribute("aria-disabled"); hubDl.textContent = "Download v1.5.12 APK";
-      hubMeta.textContent = "v1.5.12 · 4.3 MB · SHA-256: " + sha;
-      setSha(sha);
+    pauseDownload(hubDl, hubMeta, "Checking the approved release. The download stays paused if verification fails.");
+    loadIntegrity().then(function (d) {
+      var pin = d && d.pins && d.pins["netra-hub"];
+      if (!pin) throw 0;
+      return fetchJSON("https://api.github.com/repos/" + repo + "/releases/tags/" + encodeURIComponent(pin.tag), { force: true }).then(function (x) {
+        if (!x || x.tag_name !== pin.tag || x.draft || x.prerelease || !x.published_at || isNaN(Date.parse(x.published_at))) throw 0;
+        var a = (x.assets || []).filter(function (y) {
+          return y.name === pin.asset && y.state === "uploaded" && y.size === pin.size && y.digest === pin.digest && y.browser_download_url === pin.url;
+        })[0];
+        if (!a) throw 0;
+        var sha = a.digest.slice(7);
+        hubDl.href = a.browser_download_url; hubDl.removeAttribute("aria-disabled");
+        hubDl.textContent = "Download " + pin.tag + " APK";
+        hubMeta.textContent = pin.tag + " · " + (a.size / 1048576).toFixed(1) + " MB · SHA-256: " + sha;
+        setSha(sha);
+      });
     }).catch(function () {
-      hubDl.style.display = "none";
-      hubMeta.style.display = "none";
+      pauseDownload(hubDl, hubMeta, "The approved release could not be verified right now, so the download stays paused. Nothing is offered in its place.");
     });
     renderSwitcher();
     return;
@@ -115,37 +134,52 @@
   }
 
   if (!repo && latestUrl) {
-    fetchJSON(latestUrl, { ttlMs: 300000 }).then(function (x) {
+    loadIntegrity().then(function (intg) {
+      var served = intg && intg.served && intg.served[code];
+      if (served && served.status === "blocked") {
+        pauseDownload(dl, meta, served.reason || "Download paused: the file on this site could not be verified against its published SHA-256.");
+        return null;
+      }
+      return fetchJSON(latestUrl, { ttlMs: 300000 }).then(function (x) {
       if (!x) throw 0;
       var parts = [];
       if (typeof x.tag === "string" && x.tag) parts.push(x.tag);
       if (Number.isFinite(x.size) && x.size > 0) parts.push((x.size / 1048576).toFixed(1) + " MB");
       var sha = typeof x.sha256 === "string" ? x.sha256 : "";
-      parts.push("SHA-256: " + (/^[0-9a-f]{64}$/.test(sha) ? sha : "Unavailable"));
+      if (!/^[0-9a-f]{64}$/i.test(sha)) {
+        pauseDownload(dl, meta, "This release record publishes no SHA-256, so the download stays paused until a checksum can be verified.");
+        return;
+      }
+      parts.push("SHA-256: " + sha);
       setSha(sha);
-      meta.textContent = parts.length ? parts.join(" · ") : "Version details Unavailable right now. The button still downloads the latest APK.";
+      meta.textContent = parts.join(" · ");
+      });
     }).catch(function () {
-      meta.textContent = "Version details Unavailable right now. The button still downloads the latest APK.";
+      pauseDownload(dl, meta, "Release details could not be read, so the download stays paused until the published release can be verified.");
     });
   } else {
     fetchJSON("https://api.github.com/repos/" + repo + "/releases/latest").then(function (x) {
       if (!x) throw 0;
       var al = (x.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); });
       var a = al.filter(function (y) { return y.name !== "app-release.apk"; })[0] || al[0];
-      if (!a) { meta.textContent = "Version details Unavailable right now. The button still downloads the latest APK."; return; }
-      if (/^https:\/\/github\.com\/prayagi-store-and-services\//.test(a.browser_download_url)) { url = a.browser_download_url; dl.href = url; }
+      if (!a) { pauseDownload(dl, meta, "This release has no APK asset to verify, so the download stays paused."); return; }
+      if (!/^https:\/\/github\.com\/prayagi-store-and-services\//.test(a.browser_download_url)) { pauseDownload(dl, meta, "The APK link is not on the Netra release host, so the download stays paused."); return; }
       var sha = (a.digest || "").replace(/^sha256:/, "");
+      if (!/^[0-9a-f]{64}$/i.test(sha)) { pauseDownload(dl, meta, "This release publishes no SHA-256, so the download stays paused until a checksum can be verified."); return; }
+      url = a.browser_download_url; dl.href = url;
       setSha(sha);
-      meta.textContent = x.tag_name + " · " + (a.size / 1048576).toFixed(1) + " MB · SHA-256: " + (/^[0-9a-f]{64}$/.test(sha) ? sha : "Unavailable");
+      meta.textContent = x.tag_name + " · " + (a.size / 1048576).toFixed(1) + " MB · SHA-256: " + sha;
     }).catch(function () {
-      meta.textContent = "Version details Unavailable right now. The button still downloads the latest APK.";
-      if (repo !== "prayagi-store-and-services/netra-eco-app" || typeof NetraVerifiedRelease !== "function") return;
+      if (repo !== "prayagi-store-and-services/netra-eco-app" || typeof NetraVerifiedRelease !== "function") {
+        pauseDownload(dl, meta, "The published release could not be verified right now, so the download stays paused. Nothing is offered in its place.");
+        return;
+      }
       fetchJSON("../../data/eco-release-verified.json", { force: true }).then(function (raw) {
         var x = NetraVerifiedRelease(raw, Date.now()); if (!x) return;
         url = x.apk; dl.href = url; dl.textContent = "Download " + x.tag + " APK";
         setSha(x.sha256);
         meta.textContent = "Last verified release: " + x.tag + " · " + (x.size / 1048576).toFixed(1) + " MB · SHA-256: " + x.sha256 + ". Verified " + x.verifiedAt + ". Newest version check unavailable.";
-        setTimeout(function () { url = "https://github.com/prayagi-store-and-services/netra-eco-app/releases/latest/download/app-release.apk"; dl.href = url; dl.textContent = "Download APK"; meta.textContent = "Version details Unavailable right now. The button still downloads the latest APK."; }, Math.max(1, Date.parse(x.verifiedAt) + 86400000 - Date.now()));
+        setTimeout(function () { pauseDownload(dl, meta, "The verified record for this release is more than a day old, so the download stays paused until the current release can be verified."); }, Math.max(1, Date.parse(x.verifiedAt) + 86400000 - Date.now()));
       }).catch(function () {});
     });
   }
