@@ -20,3 +20,30 @@ for(const bad of [
  null, {}, []
 ]) assert.equal(validRecord(bad, bad&&bad.releaseUrl?'guardian':'charge'),null,'a bad record must be refused: '+JSON.stringify(bad).slice(0,60));
 console.log('release record validation PASS: charge and guardian records validated, tampered records refused');
+
+// APK analysis data: manifest facts only, and the page must never call a file safe.
+const analysis=JSON.parse(fs.readFileSync('data/apk-analysis.json','utf8'));
+const meanings=JSON.parse(fs.readFileSync('data/permission-meanings.json','utf8'));
+assert.equal(analysis.schema,1);
+assert(analysis.apps&&Object.keys(analysis.apps).length>=8,'every released app needs an entry');
+for(const [code,e] of Object.entries(analysis.apps)){
+ assert(e.analysis,'missing analysis for '+code);
+ const a=e.analysis;
+ assert(/^[0-9a-f]{64}$/.test(a.sha256),'sha256 must be a real hash: '+code);
+ assert.equal(a.manifestParsed,true);
+ assert.equal(a.malwareScan,'not scanned','no entry may claim a malware scan: '+code);
+ assert.equal(typeof a.debuggable,'boolean');
+ assert(Array.isArray(a.permissions));
+ assert(Number.isInteger(a.exportedComponents));
+ for(const p of a.permissions) assert(/^[a-z0-9_.]+$/i.test(p),'permission name looks wrong: '+p);
+ if(e.digestMatchesRelease) assert(e.releaseUrl,'a matching entry needs its release URL: '+code);
+}
+const page=fs.readFileSync('app/app.js','utf8');
+assert(page.includes('apk-analysis.json'),'app.js must read the analysis data');
+assert(page.includes('NOT SCANNED'),'the page must show NOT SCANNED where no scan exists');
+assert(!/malware[- ]free|virus[- ]free/i.test(page),'the page must not call an APK malware-free');
+assert(page.includes('UNKNOWN on this page'),'required/optional must stay UNKNOWN without evidence');
+const names=Object.keys(meanings.permissions||{});
+assert(names.length>=30,'plain-language entries are missing');
+for(const n of names){const m=meanings.permissions[n];assert(m.title&&m.meaning&&m.protection&&m.category,'incomplete meaning for '+n);assert(m.meaning.length>20,'meaning too short for '+n);}
+console.log('APK analysis PASS:',Object.keys(analysis.apps).length,'apps, manifest facts only, NOT SCANNED kept,',names.length,'plain-language permission entries');
