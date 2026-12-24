@@ -12,7 +12,7 @@
     }
   },
   "served": {
-    "netra-charge": {
+    "charge": {
       "code": "charge",
       "file": "downloads/netra-charge/app-release.apk",
       "size": 676518,
