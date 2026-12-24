@@ -3,6 +3,49 @@
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'projects.json'), 'utf8'));
+const analysis = JSON.parse(fs.readFileSync(path.join(root, 'data', 'apk-analysis.json'), 'utf8')).apps;
+const meanings = JSON.parse(fs.readFileSync(path.join(root, 'data', 'permission-meanings.json'), 'utf8')).permissions;
+const SITE = 'https://prayagi-store-and-services.github.io/netra-eco';
+/* Structured data for one app page. Every value comes from data/apk-analysis.json
+   (read out of the release APK) and data/permission-meanings.json, so the JSON-LD
+   says exactly what the page shows. No scan is claimed: it stays NOT SCANNED. */
+function structuredData(p) {
+  const app = analysis[p.code];
+  if (!app) return '';
+  const a = app.analysis;
+  const props = [
+    ['Package', a.package],
+    ['Version code', String(a.versionCode)],
+    ['APK SHA-256', a.sha256],
+    ['Minimum Android', 'Android ' + a.minSdk],
+    ['Debug build', a.debuggable ? 'Yes' : 'No'],
+    ['Backup allowed', a.allowBackup ? 'Yes' : 'No'],
+    ['Components open to other apps', String(a.exportedComponents)],
+    ['Malware or code scan', 'NOT SCANNED'],
+    ['Published release', app.tag],
+  ].map(([name, value]) => ({ '@type': 'PropertyValue', name, value }));
+  if (app.digestMatchesRelease === false) {
+    props.push({ '@type': 'PropertyValue', name: 'Hosted file matches published release', value: 'No - the file on this site is version ' + a.versionName });
+  }
+  for (const perm of a.permissions) {
+    const e = meanings[perm];
+    props.push({ '@type': 'PropertyValue', propertyID: perm, name: e ? e.title : perm, value: e ? e.meaning : 'No plain-language entry yet.' });
+  }
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: app.name,
+    url: SITE + '/app/' + p.code + '/',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Android ' + a.minSdk + '+',
+    softwareVersion: a.versionName,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    additionalProperty: props,
+  };
+  if (app.releaseUrl && app.digestMatchesRelease !== false) data.downloadUrl = app.releaseUrl;
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  return '<script type="application/ld+json" name="netra:structured-data">' + json + '</script>';
+}
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function initials(name) {
   const clean = String(name || 'N').replace(/^Netra\s+/i, '').trim();
@@ -25,6 +68,7 @@ function page(p) {
 <meta name="description" content="${metaDesc}">
 <link rel="icon" type="image/svg+xml" href="../../logo.svg">
 <link rel="stylesheet" href="../app.css">
+${structuredData(p)}
 </head>
 <body>
 <header class="top">
