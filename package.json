@@ -1,0 +1,20 @@
+{
+  "name": "netra-eco",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Netra Ecosystem — static website for Netra Android apps, downloads, release information, privacy policies, and roadmap.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -e \"console.log('Static site ready')\"",
+    "lint": "node --check server.js && node tests/site-hygiene.test.js && node tests/security-meta.test.js",
+    "test": "node tests/site-hygiene.test.js && node tests/security-meta.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
