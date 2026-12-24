@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-tPuzf0CZBYjhZR9xB8QYeyrm673mFXjHsPg0h6h5ZLc=' 'sha256-A0dVB5439KWzIkTFE+SPg07+xhCOcqG7QmuMcm84rFc=' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com https://firestore.googleapis.com https://formsubmit.co https://*.google-analytics.com https://clarity.ms https://*.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com; media-src 'self'; form-action 'none'; upgrade-insecure-requests">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-tPuzf0CZBYjhZR9xB8QYeyrm673mFXjHsPg0h6h5ZLc=' 'sha256-6PV+ySQ3Z1UjCMu+adIrcSjvKFjdADVGOrheKFhIAGQ=' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com https://firestore.googleapis.com https://formsubmit.co https://*.google-analytics.com https://clarity.ms https://*.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com; media-src 'self'; form-action 'none'; upgrade-insecure-requests">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://prayagi-store-and-services.github.io/netra-eco/#org","name":"Netra Ecosystem","url":"https://prayagi-store-and-services.github.io/netra-eco/","logo":"https://prayagi-store-and-services.github.io/netra-eco/logo.svg"},{"@type":"WebSite","@id":"https://prayagi-store-and-services.github.io/netra-eco/#site","name":"Netra Ecosystem","url":"https://prayagi-store-and-services.github.io/netra-eco/","publisher":{"@id":"https://prayagi-store-and-services.github.io/netra-eco/#org"}},{"@type":"ItemList","name":"Netra Android apps","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Netra Battery Sentinel Pro","url":"https://prayagi-store-and-services.github.io/netra-eco/app/bspn/","applicationCategory":"UtilitiesApplication","operatingSystem":"Android","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Netra KBC","url":"https://prayagi-store-and-services.github.io/netra-eco/app/kbc/","applicationCategory":"GameApplication","operatingSystem":"Android","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Netra Human Safety","url":"https://prayagi-store-and-services.github.io/netra-eco/app/hub/","applicationCategory":"UtilitiesApplication","operatingSystem":"Android","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"Netra Privacy Guard","url":"https://prayagi-store-and-services.github.io/netra-eco/app/privacy/","applicationCategory":"SecurityApplication","operatingSystem":"Android","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}},{"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"Netra Trikaal","url":"https://prayagi-store-and-services.github.io/netra-eco/app/trikaal/","applicationCategory":"LifestyleApplication","operatingSystem":"Android","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}},{"@type":"ListItem","position":6,"item":{"@type":"SoftwareApplication","name":"Netra Player","url":"https://prayagi-store-and-services.github.io/netra-eco/app/player/","applicationCategory":"MultimediaApplication","operatingSystem":"Android","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}},{"@type":"ListItem","position":7,"item":{"@type":"SoftwareApplication","name":"Netra Ecosystem","url":"https://prayagi-store-and-services.github.io/netra-eco/app/eco/","applicationCategory":"UtilitiesApplication","operatingSystem":"Android","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}},{"@type":"ListItem","position":8,"item":{"@type":"SoftwareApplication","name":"Netra Sentinel Lite","url":"https://prayagi-store-and-services.github.io/netra-eco/app/charge/","applicationCategory":"UtilitiesApplication","operatingSystem":"Android","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}},{"@type":"ListItem","position":9,"item":{"@type":"SoftwareApplication","name":"Netra Battery Guardian","url":"https://prayagi-store-and-services.github.io/netra-eco/app/guardian/","applicationCategory":"UtilitiesApplication","operatingSystem":"Android","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}}]}]}</script>
 <script src="framebust.js"></script>
 <script src="netra-theme.js"></script>
@@ -170,13 +170,14 @@ function gh(p){if(window.NetraGH&&typeof window.NetraGH.gh==="function")return w
 function getJ(u){if(window.NetraGH&&typeof window.NetraGH.getJSON==="function")return window.NetraGH.getJSON(u,{ttlMs:300000});return fetch(u,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
 function when(s){try{return new Date(s).toLocaleString(undefined,{year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return U}}
 function fsq(col){return fetch("https://firestore.googleapis.com/v1/projects/netra-ai-jan/databases/(default)/documents:runQuery",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({structuredQuery:{from:[{collectionId:col}],limit:300}})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){return rows.filter(function(x){return x.document}).map(function(x){var f=x.document.fields||{},o={};Object.keys(f).forEach(function(k){var v=f[k];o[k]=v.stringValue!==undefined?v.stringValue:v.integerValue!==undefined?Number(v.integerValue):v.timestampValue});return o})})}
-getJ("projects.json").then(function(d){
+Promise.all([getJ("projects.json"),getJ("data/download-integrity.json")]).then(function(loaded){
+ var d=loaded[0],INT=(loaded[1]&&loaded[1].schema===1)?loaded[1]:{pins:{},served:{}};
  if(!d)return;
  document.getElementById("tagline").textContent=d.tagline;
  var nav=document.getElementById("nav"),box=document.getElementById("apps");
- function validHubRelease(x){
- if(!x||x.tag_name!=="v1.5.5"||x.draft||x.prerelease||!x.published_at||isNaN(Date.parse(x.published_at)))return null;
- return (x.assets||[]).filter(function(a){return a.name==="app-release.apk"&&a.state==="uploaded"&&a.size===4439254&&a.digest==="sha256:eff5d1983eb6a8b329f85b7bee55295ef0dbd2cf7f7f4293020708aef3f8e2a0"&&a.browser_download_url==="https://github.com/prayagi-store-and-services/netra-hub/releases/download/v1.5.5/app-release.apk"})[0]||null;
+ function validHubRelease(x,pin){
+ if(!pin||!x||x.tag_name!==pin.tag||x.draft||x.prerelease||!x.published_at||isNaN(Date.parse(x.published_at)))return null;
+ return (x.assets||[]).filter(function(a){return a.name===pin.asset&&a.state==="uploaded"&&a.size===pin.size&&a.digest===pin.digest&&a.browser_download_url===pin.url})[0]||null;
 }
  function azKey(n){return String(n||"").trim().toLowerCase().replace(/^netra\s*/,"").replace(/^x\s+/,"")}
  var renderLive=function(p){
@@ -191,21 +192,40 @@ getJ("projects.json").then(function(d){
   function showReleaseField(dd,value){if(!value)return;dd.textContent=value;dd.hidden=false;dd.previousElementSibling.hidden=false}
   var act=el("div");if(p.site){var site=el("a","btn","Open "+p.name+" website");site.href=p.site;act.appendChild(site)}
   var hub=p.repo==="prayagi-store-and-services/netra-hub";
-  if(hub){b.appendChild(el("p","sub",'v1.5.5: official IMD subdivision / NDMA CAP reports, with Yellow/Orange/Red warning notifications and optional speech. About 30-minute Android-delayed checks, not every forecast or district nowcast. Beta/testing; not an emergency-service replacement. Physical-phone delivery unverified. Updates through Netra Ecosystem only. Older builds are not offered.'));}
-  var dl0=el("a","btn","Download latest APK");dl0.href=p.download||("https://github.com/"+p.repo+"/releases/latest/download/app-release.apk");if(hub){dl0.removeAttribute("href");dl0.setAttribute("aria-disabled","true");dl0.textContent="Download temporarily paused";}act.insertBefore(dl0,act.firstChild);b.appendChild(act);
+  var pin=hub&&INT.pins?INT.pins["netra-hub"]:null;
+  var served=INT.served?INT.served[p.id]:null;
+  if(hub){b.appendChild(el("p","sub",(pin?pin.tag:"The approved release")+": official IMD subdivision / NDMA CAP reports, with Yellow/Orange/Red warning notifications and optional speech. About 30-minute Android-delayed checks, not every forecast or district nowcast. Beta/testing; not an emergency-service replacement. Physical-phone delivery unverified. Updates through Netra Ecosystem only. Older builds are not offered."));}
+  var dl0=el("a","btn","Checking the release...");
+  dl0.setAttribute("aria-disabled","true");
+  act.insertBefore(dl0,act.firstChild);b.appendChild(act);
   w.appendChild(b);s.appendChild(w);box.appendChild(s);
+  function offer(href,label){dl0.href=href;dl0.removeAttribute("aria-disabled");dl0.textContent=label}
+  function pause(reason){dl0.removeAttribute("href");dl0.setAttribute("aria-disabled","true");dl0.textContent="Download paused";if(reason)b.appendChild(el("p","sub",reason))}
+  if(served&&served.status==="blocked"){pause(served.reason||"This file does not match its published SHA-256, so it is not offered.");return}
   if((!p.repo||p.id==="netra-battery-guardian")&&p.latestJson){getJ(p.latestJson).then(function(x){
-   if(x&&x.tag){showReleaseField(rel,x.tag);if(Number.isFinite(x.size)&&x.size>0)showReleaseField(sz,(x.size/1048576).toFixed(1)+" MB");dl0.textContent="Download "+x.tag+" APK"}})}
-  else if(hub){
-   gh("repos/"+p.repo+"/releases/tags/v1.5.5").then(function(x){var a=validHubRelease(x);if(!a)return;
-    showReleaseField(rel,x.tag_name);showReleaseField(rt,when(x.published_at));showReleaseField(sz,(a.size/1048576).toFixed(1)+" MB");
-    dl0.href=a.browser_download_url;dl0.removeAttribute("aria-disabled");dl0.textContent="Download v1.5.5 APK";
-   }).catch(function(){});
-  }
-  else if(p.repo)gh("repos/"+p.repo+"/releases/latest").then(function(x){
-   if(x&&x.tag_name){showReleaseField(rel,x.tag_name);if(x.published_at)showReleaseField(rt,when(x.published_at));
-    var al=(x.assets||[]).filter(function(y){return /\.apk$/i.test(y.name)});var k=al.filter(function(y){return y.name!=="app-release.apk"})[0]||al[0];if(k){if(Number.isFinite(k.size)&&k.size>0)showReleaseField(sz,(k.size/1048576).toFixed(1)+" MB");if(!hub){dl0.href=k.browser_download_url;dl0.textContent="Download "+x.tag_name+" APK"}}}
-})
+   if(!x||!x.tag||!/^[0-9a-f]{64}$/i.test(x.sha256||"")){pause("The release record could not be verified, so the download stays paused.");return}
+   if(!p.download){pause("No download link is published for this app.");return}
+   showReleaseField(rel,x.tag);if(Number.isFinite(x.size)&&x.size>0)showReleaseField(sz,(x.size/1048576).toFixed(1)+" MB");
+   offer(p.download,"Download "+x.tag+" APK");
+  }).catch(function(){pause("The release record could not be read, so the download stays paused.")});return}
+  if(hub){
+   if(!pin){pause("The approved release pin is unavailable, so no download is offered.");return}
+   gh("repos/"+p.repo+"/releases/tags/"+encodeURIComponent(pin.tag)).then(function(x){var k=validHubRelease(x,pin);if(!k){pause("The approved release could not be verified, so the download stays paused.");return}
+    showReleaseField(rel,x.tag_name);showReleaseField(rt,when(x.published_at));showReleaseField(sz,(k.size/1048576).toFixed(1)+" MB");
+    offer(k.browser_download_url,"Download "+pin.tag+" APK");
+   }).catch(function(){pause("The approved release could not be verified right now, so the download stays paused.")});return}
+  if(p.repo){gh("repos/"+p.repo+"/releases/latest").then(function(x){
+    if(!x||!x.tag_name){pause("The published release could not be read, so the download stays paused.");return}
+    showReleaseField(rel,x.tag_name);if(x.published_at)showReleaseField(rt,when(x.published_at));
+    var al=(x.assets||[]).filter(function(y){return /\.apk$/i.test(y.name)});var k=al.filter(function(y){return y.name!=="app-release.apk"})[0]||al[0];
+    if(!k){pause("This release has no APK asset to verify, so the download stays paused.");return}
+    var sha=String(k.digest||"").replace(/^sha256:/,"");
+    if(!/^[0-9a-f]{64}$/i.test(sha)){pause("This release publishes no SHA-256, so the download stays paused.");return}
+    if(!/^https:\/\/github\.com\/prayagi-store-and-services\//.test(k.browser_download_url)){pause("The APK link is not on the Netra release host, so the download stays paused.");return}
+    if(Number.isFinite(k.size)&&k.size>0)showReleaseField(sz,(k.size/1048576).toFixed(1)+" MB");
+    offer(k.browser_download_url,"Download "+x.tag_name+" APK");
+   }).catch(function(){pause("The published release could not be verified right now, so the download stays paused.")});return}
+  pause("No verified download source is published for this app.");
  /*LIVE-END*/};
  var allApps=(d.projects||[]).map(function(p){return {live:true,v:p}});
  allApps.sort(function(a,b){var ka=azKey(a.v.name),kb=azKey(b.v.name);return ka<kb?-1:ka>kb?1:0});
