@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-24T18:15:00Z",
+  "note": "Generated from the bytes this site serves. A served file whose SHA-256 does not match its release record is blocked, never offered.",
+  "pins": {
+    "netra-hub": {
+      "tag": "v1.5.12",
+      "asset": "app-release.apk",
+      "size": 4472058,
+      "digest": "sha256:7a4d1a52fc215727a593afa7597849996779f82d22319b45491a106bbadae21b",
+      "url": "https://github.com/prayagi-store-and-services/netra-hub/releases/download/v1.5.12/app-release.apk"
+    }
+  },
+  "served": {
+    "netra-charge": {
+      "code": "charge",
+      "file": "downloads/netra-charge/app-release.apk",
+      "size": 676518,
+      "sha256": "b256ae0de52e8f84f9967d0b6c60b5ca9d9504e3b2255fb6e22f5aca7ef77a82",
+      "record": "downloads/netra-charge/latest.json",
+      "recordTag": "v0.3.1",
+      "recordSha256": "aa2f7e1bb4e9420975acd253badc1d3d7fb321848670a0d7523fe9b3e148e5d6",
+      "status": "blocked",
+      "reason": "Download paused: the APK file on this site does not match the published SHA-256 for v0.3.1 (aa2f7e1bb4e9...). We will not serve an unverified file. The published release itself is unchanged."
+    }
+  }
+}
