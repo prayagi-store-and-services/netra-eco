@@ -32,6 +32,25 @@
     if (copyBtn) copyBtn.hidden = true;
   }
 
+  // Records this site hosts itself (charge, guardian) are checked before anything is shown:
+  // a release tag, a real SHA-256, a sane size and, where the record names them, the exact
+  // release and download URLs on that app's own release host. A record that fails is not used.
+  function validRecord(x, code) {
+    if (!x || typeof x !== "object") return null;
+    var tag = String(x.tag || "");
+    if (!/^v\d+\.\d+\.\d+$/.test(tag)) return null;
+    if (!/^[0-9a-f]{64}$/i.test(String(x.sha256 || ""))) return null;
+    if (x.size != null && (!Number.isFinite(x.size) || x.size < 1024 || x.size > 209715200)) return null;
+    if (x.publishedAt != null && isNaN(Date.parse(x.publishedAt))) return null;
+    if (code === "guardian") {
+      var base = "https://github.com/prayagideepak-collab/Netra-Battery-Guardian/releases/";
+      if (String(x.releaseUrl || "") !== base + "tag/" + tag) return null;
+      if (String(x.download || "").indexOf(base + "download/" + tag + "/") !== 0) return null;
+      if (!/\.apk$/i.test(String(x.download || ""))) return null;
+    }
+    return x;
+  }
+
   // Hydrate resilient icon image if data-icon is present
   var iconWrap = m.querySelector(".app-icon");
   if (iconWrap && iconSrc) {
@@ -141,7 +160,7 @@
         return null;
       }
       return fetchJSON(latestUrl, { ttlMs: 300000 }).then(function (x) {
-      if (!x) throw 0;
+      if (!validRecord(x, code)) throw 0;
       var parts = [];
       if (typeof x.tag === "string" && x.tag) parts.push(x.tag);
       if (Number.isFinite(x.size) && x.size > 0) parts.push((x.size / 1048576).toFixed(1) + " MB");
