@@ -29,7 +29,9 @@
      referrer only; no cookies, no IP storage, no personal data. Sent as an image request so the page
      never waits on it. Skipped when the browser asks not to be tracked. */
   try {
-    if (String(navigator.doNotTrack) !== "1") {
+    var consent = null;
+    try { consent = localStorage.getItem("netra_analytics_consent"); } catch (e0) {}
+    if (consent === "yes" && String(navigator.doNotTrack) !== "1") {
       var q = "?p=" + encodeURIComponent(location.pathname) +
               "&t=" + encodeURIComponent(document.title) +
               "&r=" + encodeURIComponent(document.referrer || "") +
