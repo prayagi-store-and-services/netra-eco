@@ -125,7 +125,8 @@
         "v1.0.3: charging type uses observed Android ENERGY_COUNTER changes over elapsed time, not voltage times current or claimed charger-output watts; missing, unsupported or insufficient evidence stays Unavailable. Battery Observations shows the OS health category with independently available temperature, voltage, cycle count and remaining charge; health percentage stays Unavailable without verified evidence. Accessory reads are readings-only and missing values show as Unavailable.",
         "Automated test, lint and debug-build evidence plus signed-candidate identity and hash readback are publication gates. Physical-phone install and upgrade, reboot and Direct Boot, widget resizing, background speech routing, document-picker acceptance and drain measurements are NOT RUN. The signing certificate may differ from an earlier development build; Android may require uninstalling that build, which can remove local data. No cross-app history import is claimed."
       ],
-      "repo": "prayagideepak-collab/Netra-Battery-Guardian"
+      "repo": "prayagideepak-collab/Netra-Battery-Guardian",
+      "permissionsPage": "../../legal/permissions-guardian.html"
     }
   ],
   "upcoming": [
