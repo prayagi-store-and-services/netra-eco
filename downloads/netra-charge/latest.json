@@ -1,9 +1,9 @@
 {
-  "tag": "v0.2.0",
-  "versionName": "0.2.0",
-  "versionCode": 3,
+  "tag": "v0.3.1",
+  "versionName": "0.3.1",
+  "versionCode": 5,
   "apkFile": "app-release.apk",
-  "sha256": "b256ae0de52e8f84f9967d0b6c60b5ca9d9504e3b2255fb6e22f5aca7ef77a82",
-  "size": 676518,
-  "notes": "New family-standard screen: pinned green header with app name and version, scrollable cards starting right under the header, and a pinned footer bar. One-time welcome card explains the four spoken alerts; completing it is stored on the phone. Larger full-width Turn on/off button and large steppers. Behavior unchanged: English Connected, Disconnected, Full charge and Low battery announcements; low-battery threshold default 15%, adjustable 5-50% in 5% steps; announcements only when turned on, with the screen off and no active media. CI unit/platform and native UI tests passed. Physical installation, spoken-audio and OEM media behavior have not yet been verified."
+  "sha256": "aa2f7e1bb4e9420975acd253badc1d3d7fb321848670a0d7523fe9b3e148e5d6",
+  "publishedAt": "2026-12-24T04:37:28Z",
+  "notes": "Netra Sentinel Lite v0.3.1 (versionCode 5). Renamed from Netra Charge to Netra Sentinel Lite: the app label, launcher name and release files now use the new brand, and release assets are named netra-sentinel-lite-<tag>. Behaviour unchanged: four spoken announcements (Connected, Disconnected, Full charge, Low battery), low-battery threshold default 15% adjustable 5-50%, announcements only when the switch is on. Package name com.netracharge.app is unchanged, so existing installs keep updating in place. Physical install and spoken-audio behaviour were not re-verified for this build."
 }
