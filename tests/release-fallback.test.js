@@ -66,7 +66,7 @@ async function test(response,extra){
  const foreign=await test({tag_name:'v1.2.3',assets:[Object.assign({},asset,{browser_download_url:'https://example.invalid/a.apk'})]});
  assert(foreign.paused,'an APK link outside the Netra release host stays paused');
 
- const blocked=await test({tag_name:'v1.2.3',assets:[asset]},{p:{repo:'',site:null,name:'test',id:'charge',latestJson:'latest.json'},INT:{pins:{},served:{charge:{status:'blocked',reason:'mismatch'}}}});
+ const blocked=await test({tag_name:'v1.2.3',assets:[asset]},{p:{repo:'',site:null,name:'test',id:'netra-charge',code:'charge',latestJson:'latest.json'},INT:{pins:{},served:{charge:{status:'blocked',reason:'mismatch'}}}});
  assert(blocked.paused,'a served file that fails its checksum is blocked before any record is read');
 
 
