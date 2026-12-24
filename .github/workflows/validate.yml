@@ -25,7 +25,11 @@ jobs:
           const fs = require('fs'), vm = require('vm'), assert = require('assert');
           for (const file of fs.readdirSync('.').filter(f => f.endsWith('.js'))) new vm.Script(fs.readFileSync(file, 'utf8'), {filename:file});
           const html = fs.readFileSync('index.html', 'utf8');
-          for (const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) new vm.Script(match[1]);
+          // JSON-LD is a data block, not JavaScript: compile every real script, skip the data blocks.
+          for (const match of html.matchAll(/<script(?:\s([^>]*))?>([\s\S]*?)<\/script>/g)) {
+            if (/type=["']application\/ld\+json["']/i.test(match[1] || '')) continue;
+            new vm.Script(match[2]);
+          }
           const catalog = JSON.parse(fs.readFileSync('projects.json', 'utf8'));
           JSON.parse(fs.readFileSync('roadmap.json', 'utf8'));
           // Revived by the owner on 27 Oct: private plans belong in Future, never downloads.
