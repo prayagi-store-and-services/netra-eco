@@ -118,7 +118,7 @@ ${structuredData(p)}
     ${p.minAndroid ? `<p class="sub">Requires Android ${esc(p.minAndroid)} or newer. You can check your Android version under Settings &gt; About phone before downloading. The download is only an APK file: whether your phone can run it, and the decision to install it, remain your responsibility.</p>` : ""}
     ${hub ? `<p class="sub">Beta/testing only. Updates are handled through Netra Ecosystem.</p>` : `<p class="sub">Android only. On an Android phone the Open app button launches the app if it is installed; if Android cannot find it, you stay on this page to download it. Allow installs from your browser once if Android asks. Downloads started from this page are counted anonymously (no cookies, no personal data).</p>`}
     ${p.site ? `<p><a href="${esc(p.site)}">About ${esc(p.name)}</a></p>` : ''}
-    <p class="sub">Legal: ${p.privacy ? `<a href="${esc(p.privacy)}">Privacy policy</a> &middot; ` : ''}<a href="../../legal/data-safety.html#${esc(p.code)}">Data safety</a> &middot; <a href="../../legal/">All legal documents</a></p>
+    <p class="sub">Legal: ${p.privacy ? `<a href="${esc(p.privacy)}">Privacy policy</a> &middot; ` : ''}${p.permissionsPage ? `<a href="${esc(p.permissionsPage)}">Permissions and data</a> &middot; ` : ''}<a href="../../legal/data-safety.html#${esc(p.code)}">Data safety</a> &middot; <a href="../../legal/">All legal documents</a></p>
   </section>
   <section aria-labelledby="switcher-heading">
     <h2 id="switcher-heading">More Netra apps</h2>
