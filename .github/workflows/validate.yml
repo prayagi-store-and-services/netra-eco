@@ -63,37 +63,20 @@ jobs:
               if (t.targetDate) validDate(t.targetDate);
             }
           }
-          class E {
-            constructor(tag) { this.tag = tag; this.children = []; this.textContent = ''; }
-            appendChild(e) { this.children.push(e); return e; }
-          }
-          const soonStart = html.indexOf('/*SOON-START*/'); const soonEnd = html.indexOf('/*SOON-END*/');
-          assert(soonStart >= 0 && soonEnd > soonStart);
-          const soonCode = html.slice(soonStart, soonEnd);
-          const azMatch = html.match(/function azKey\(n\)\{[^\n]*\}/);
-          assert(azMatch, 'azKey missing');
-          const az = vm.runInNewContext('(' + azMatch[0] + ')', {});
-          assert(az('Netra Intruder') === 'intruder' && az('Netra Email') === 'email');
-          assert(az('NETRA x TRIKAL') === 'trikal' && az('Netra Ecosystem') === 'ecosystem');
-          const orderSample = ['Netra Email', 'Netra Ecosystem', 'Netra Battery Sentinel Pro'].map(x => az(x));
-          assert(orderSample[0] === 'email' && orderSample[1] === 'ecosystem' && orderSample[2] === 'battery sentinel pro');
-          assert(['Netra Battery Sentinel Pro', 'Netra Ecosystem', 'Netra Email'].map(az).sort().join(',') === 'battery sentinel pro,ecosystem,email');
-          function render(target, now) {
-            const box = new E('main'), nav = new E('nav'), RealDate = Date;
-            class MockDate extends RealDate {
-              constructor(v) { super(v === undefined ? now : v); }
-              static now() { return now; }
-            }
-            vm.runInNewContext(soonCode + '\nrenderSoon(d.upcoming[0]);', {d:{upcoming:[{id:'test', name:'Test', targets:[target]}]}, box, nav, U:'Unavailable',
-              el:(t,c,v)=>{ const e=new E(t); e.textContent=v??''; return e; }, Date:MockDate, Intl, setInterval:()=>{}});
-            const values=[]; const walk=e=>{values.push(e.textContent); e.children.forEach(walk);}; walk(box); return values;
-          }
-          const now=Date.parse('2026-10-07T00:00:00+05:30');
-          assert(render({label:'X',eta:new Date(now+72*3600000).toISOString()},now).includes('72h 00m 00s'));
-          assert(render({label:'X',eta:new Date(now+72*3600000+1000).toISOString()},now).includes('3d 00h 00m 01s'));
-          assert(render({label:'X',targetDate:'2026-10-15'},now).includes('8 days to target'));
-          assert(render({label:'X',targetDate:'2026-10-15'},Date.parse('2026-10-14T00:00:00+05:30')).includes('Approx. 24-48 hours to target day'));
-          assert(render({label:'X',targetDate:'2026-10-15'},Date.parse('2026-10-15T05:00:00+05:30')).includes('Target day, release not confirmed'));
-          assert(render({label:'X',eta:'bad'},now).includes('Unavailable'));
+          // Countdowns moved to the roadmap explorer in the 24 Dec refactor: index.html no longer
+          // carries a "Coming soon" section, roadmap.js owns countdown rendering. Guard that instead.
+          const roadmap = fs.readFileSync('roadmap.js', 'utf8');
+          const cd = roadmap.match(/function countdown\(ms\) \{[\s\S]*?\n  \}/);
+          assert(cd, 'roadmap.js countdown() missing');
+          const pad = roadmap.match(/function pad\(n\) \{[^}]*\}/)[0];
+          const countdown = vm.runInNewContext(pad + '\n' + cd[0] + '\ncountdown;', {});
+          assert.strictEqual(countdown(72 * 3600000), '72h 00m');
+          assert.strictEqual(countdown(72 * 3600000 + 60000), '72h 01m');
+          assert.strictEqual(countdown(73 * 3600000), '3d 01h');
+          assert.strictEqual(countdown(90 * 60000), '1h 30m');
+          assert.strictEqual(countdown(0), 'Estimate passed');
+          assert.strictEqual(countdown(-1000), 'Estimate passed');
+          assert(html.includes('id="roadmap-explorer"'), 'roadmap explorer mount missing from index.html');
+          assert(html.includes('src="roadmap.js"'), 'roadmap.js is not loaded by index.html');
           console.log('Scripts, catalog and countdown checks passed');
           JS
