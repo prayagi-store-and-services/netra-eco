@@ -67,6 +67,9 @@ function page(p) {
 <title>${esc(p.name)} - Netra Ecosystem</title>
 <meta name="description" content="${metaDesc}">
 <link rel="icon" type="image/svg+xml" href="../../logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/icon-180.png">
+<link rel="manifest" href="../../site.webmanifest">
 <link rel="stylesheet" href="../app.css">
 ${structuredData(p)}
 </head>
