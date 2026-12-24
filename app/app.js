@@ -63,6 +63,87 @@
     iconWrap.appendChild(img);
   }
 
+  // Security and permissions: built only from data/apk-analysis.json, which scripts/apk-analyze.py
+  // writes by reading the AndroidManifest.xml out of each release APK. A file nobody analysed shows
+  // NOT SCANNED; a permission with no plain-language entry says so instead of guessing.
+  function renderSecurity() {
+    var host = document.getElementById("app");
+    if (!host) return;
+    Promise.all([
+      fetchJSON("../../data/apk-analysis.json", { ttlMs: 600000 }),
+      fetchJSON("../../data/permission-meanings.json", { ttlMs: 600000 })
+    ]).then(function (res) {
+      var data = res[0], meanings = res[1];
+      if (!data || data.schema !== 1 || !data.apps) return;
+      var entry = data.apps[code];
+      var section = document.createElement("section");
+      section.setAttribute("aria-labelledby", "security-heading");
+      var h = document.createElement("h2"); h.id = "security-heading"; h.textContent = "Security and permissions";
+      section.appendChild(h);
+      if (!entry || !entry.analysis) {
+        var none = document.createElement("p"); none.className = "sub";
+        none.textContent = "No analysis is available for this release yet. Nothing here is marked safe or verified.";
+        section.appendChild(none);
+        host.appendChild(section);
+        return;
+      }
+      var a = entry.analysis;
+      var rows = [
+        ["Release analysed", entry.tag + (entry.releaseUrl ? "" : " (this site's copy)")],
+        ["Package", a.package || "Unavailable"],
+        ["Version", (a.versionName || "Unavailable") + " (versionCode " + (a.versionCode == null ? "Unavailable" : a.versionCode) + ")"],
+        ["APK SHA-256", a.sha256],
+        ["Checksum matches the published release", entry.digestMatchesRelease ? "Yes" : "No"],
+        ["Minimum Android", a.minSdk == null ? "Unavailable" : "Android " + a.minSdk],
+        ["Debug build", a.debuggable ? "Yes" : "No"],
+        ["Backup allowed", a.allowBackup ? "Yes" : "No"],
+        ["Components open to other apps", String(a.exportedComponents)],
+        ["Malware or code scan", "NOT SCANNED"]
+      ];
+      var dl = document.createElement("dl");
+      rows.forEach(function (r) {
+        var dt = document.createElement("dt"); dt.textContent = r[0];
+        var dd = document.createElement("dd"); dd.textContent = r[1];
+        dl.appendChild(dt); dl.appendChild(dd);
+      });
+      section.appendChild(dl);
+      if (entry.note) { var note = document.createElement("p"); note.className = "sub"; note.textContent = entry.note; section.appendChild(note); }
+
+      var perms = a.permissions || [];
+      var ph = document.createElement("h3"); ph.textContent = "Permissions this release declares (" + perms.length + ")";
+      section.appendChild(ph);
+      var list = document.createElement("ul");
+      list.className = "perm-list";
+      perms.forEach(function (name) {
+        var info = (meanings && meanings.permissions && meanings.permissions[name]) || null;
+        if (!info && meanings && meanings.permissionGroups) {
+          Object.keys(meanings.permissionGroups).forEach(function (k) {
+            if (!info && k.indexOf("*.") === 0 && name.slice(-k.length + 1) === k.slice(1)) info = meanings.permissionGroups[k];
+          });
+        }
+        var li = document.createElement("li");
+        var b = document.createElement("b"); b.textContent = info ? info.title : name;
+        li.appendChild(b);
+        var meta = document.createElement("span"); meta.className = "sub";
+        meta.textContent = " - " + (info ? info.protection : "protection level unavailable") + " - " + (info ? info.category : "category unavailable");
+        li.appendChild(meta);
+        var p = document.createElement("div");
+        p.textContent = info ? info.meaning : "No plain-language explanation has been written for this permission yet.";
+        li.appendChild(p);
+        var opt = document.createElement("div"); opt.className = "sub";
+        opt.textContent = "Required or optional in this app: UNKNOWN on this page.";
+        li.appendChild(opt);
+        list.appendChild(li);
+      });
+      section.appendChild(list);
+      var foot = document.createElement("p"); foot.className = "sub";
+      foot.textContent = "Read from the APK's own manifest. Whether Android grants a permission, and what you allow after installing, is your choice in the system settings. No malware or code scan was run, so nothing here says a file is safe.";
+      section.appendChild(foot);
+      host.appendChild(section);
+    }).catch(function () {});
+  }
+  renderSecurity();
+
   // Copy SHA-256 helper
   var currentSha = "";
   var copyBtn = document.getElementById("copy-sha");
