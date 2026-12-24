@@ -125,12 +125,17 @@ function appendNotes(box,body){
  lines.forEach(function(t){var li=document.createElement("li");li.textContent=t;ul.appendChild(li)});
  box.appendChild(ul);
 }
+function fetchJsonCached(u){
+ if(window.NetraGH&&typeof window.NetraGH.getJSON==="function")return window.NetraGH.getJSON(u);
+ return fetch(u).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+}
 function whatsNewFamily(box){
- fetch("projects.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+ fetchJsonCached("projects.json").then(function(d){
+  if(!d)throw 0;
   return Promise.all((d.projects||[]).map(function(p){
-   if((!p.repo||p.id==="netra-battery-guardian")&&p.latestJson)return fetch(p.latestJson,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(x){return{p:p,x:x&&x.tag?{tag_name:x.tag,published_at:x.publishedAt||null,html_url:"app/"+p.code+"/",body:x.notes||""}:null}});
+   if((!p.repo||p.id==="netra-battery-guardian")&&p.latestJson)return fetchJsonCached(p.latestJson).then(function(x){return{p:p,x:x&&x.tag?{tag_name:x.tag,published_at:x.publishedAt||null,html_url:"app/"+p.code+"/",body:x.notes||""}:null}});
    if(!p.repo)return Promise.resolve({p:p,x:null});
-   return fetch("https://api.github.com/repos/"+p.repo+"/releases/latest").then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(x){return{p:p,x:x}})}));
+   return fetchJsonCached("https://api.github.com/repos/"+p.repo+"/releases/latest").then(function(x){return{p:p,x:x}})}));
  }).then(function(rows){
   box.innerHTML="";
   rows.sort(function(a,b){var ta=a.x&&a.x.published_at||"",tb=b.x&&b.x.published_at||"";return ta<tb?1:ta>tb?-1:0});
@@ -146,7 +151,8 @@ function whatsNew(){
  var box=document.getElementById("whatsnew-list");if(!box)return;
  if(!(window.NETRA_SITE&&window.NETRA_SITE.appId)&&document.getElementById("apps")){whatsNewFamily(box);return}
  var repo=(window.NETRA_SITE&&window.NETRA_SITE.repo)||"prayagi-store-and-services/netra-eco";
- fetch("https://api.github.com/repos/"+repo+"/releases?per_page=5").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rel){
+ fetchJsonCached("https://api.github.com/repos/"+repo+"/releases?per_page=5").then(function(rel){
+  if(!rel)throw 0;
   rel=rel.filter(function(x){return !x.draft&&!x.prerelease});box.innerHTML="";
   if(!rel.length){box.textContent="No releases yet.";return}
   rel.slice(0,3).forEach(function(x){

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com https://firestore.googleapis.com https://*.google-analytics.com https://clarity.ms https://*.clarity.ms; frame-src 'none'; media-src 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><script src="../../framebust.js"></script><script src="../../counter.js"></script><script src="https://prayagi-store-and-services.github.io/netra-eco/geoblock.js"></script>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com https://firestore.googleapis.com https://*.google-analytics.com https://clarity.ms https://*.clarity.ms; frame-src 'none'; media-src 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><script src="../../framebust.js"></script><script src="../../netra-theme.js"></script><script src="../../counter.js"></script><script src="https://prayagi-store-and-services.github.io/netra-eco/geoblock.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Netra Trikaal - Netra Ecosystem</title>
@@ -9,20 +9,57 @@
 <link rel="stylesheet" href="../app.css">
 </head>
 <body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../../"><img src="../../logo.svg" alt="Netra Ecosystem logo"><span>Netra Ecosystem</span></a>
+    <nav class="top-nav" aria-label="Site navigation">
+      <a href="../../#released-apps">All apps</a>
+      <a href="../../#roadmap">Roadmap</a>
+      <a href="../../legal/">Legal</a>
+    </nav>
+    <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch color theme"><span data-theme-label>Light</span></button>
+  </div>
+</header>
 <main id="app" data-code="trikaal" data-repo="prayagi-store-and-services/netra-trikaal" data-name="Netra Trikaal" data-icon="">
-<p class="back"><a href="../../">Netra Ecosystem</a></p>
-<h1>Netra Trikaal</h1>
-<p class="type">Vedic astrology app</p>
-<p>On-device kundli, dasha, transits, a daily panchang card and rashifal from your saved birth profile. Hindi and English. Traditional interpretations, not scientific certainty or medical, legal or financial advice. Updates open the exact Trikaal page in Netra Ecosystem; Trikaal does not download APKs.</p>
-<p><a id="dl" class="btn" href="https://github.com/prayagi-store-and-services/netra-trikaal/releases/latest/download/app-release.apk">Download APK</a></p>
-<p id="open" hidden><a class="btn btn2" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.prayagi.netratrikaal;S.browser_fallback_url=https%3A%2F%2Fprayagi-store-and-services.github.io%2Fnetra-eco%2Fapp%2Ftrikaal%2F;end">Open app (if installed)</a></p>
-<p id="meta" class="sub">Loading the latest version...</p>
-<p id="count" class="sub"></p>
-<p class="sub">Requires Android 8.0 or newer. You can see your Android version under Settings &gt; About phone before downloading. The download is only an APK file: whether your phone can run it, and the decision to install it, remain your responsibility.</p>
-<p class="sub">Android only. On an Android phone the Open app button launches the app if it is installed; if Android cannot find it, you stay on this page to download it. A browser cannot always tell whether an app is installed. Allow installs from your browser once if Android asks. Downloads started from this page are counted anonymously (no cookies, no personal data).</p>
-
-<p class="sub">Legal: <a href="../../legal/privacy-trikaal.html">Privacy policy</a> &middot; <a href="../../legal/data-safety.html#trikaal">Data safety</a> &middot; <a href="../../legal/">All legal documents</a></p>
+  <p class="back"><a href="../../">&larr; Back to Netra Ecosystem</a></p>
+  <article class="app-hero">
+    <div class="app-hero-head">
+      <div class="app-icon"><span class="app-icon-fb" aria-hidden="true">TR</span></div>
+      <div class="app-title-block">
+        <h1>Netra Trikaal</h1>
+        <p class="type">Vedic astrology app &middot; Android 8.0+</p>
+      </div>
+    </div>
+    <p class="app-summary">On-device kundli, dasha, transits, a daily panchang card and rashifal from your saved birth profile. Hindi and English. Traditional interpretations, not scientific certainty or medical, legal or financial advice. Updates open the exact Trikaal page in Netra Ecosystem; Trikaal does not download APKs.</p>
+    <div class="action-row"><p><a id="dl" class="btn" href="https://github.com/prayagi-store-and-services/netra-trikaal/releases/latest/download/app-release.apk">Download APK</a></p>
+      <p id="open" hidden><a class="btn btn2" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.prayagi.netratrikaal;S.browser_fallback_url=https%3A%2F%2Fprayagi-store-and-services.github.io%2Fnetra-eco%2Fapp%2Ftrikaal%2F;end">Open app (if installed)</a></p>
+    </div>
+    <div class="meta-box">
+      <p id="meta">Loading the latest version...</p>
+      <button type="button" id="copy-sha" class="copy-btn" hidden>Copy SHA-256</button>
+    </div>
+    <p id="count" class="sub"></p>
+    <div class="specs-grid">
+      <div class="spec-item"><span class="spec-label">Package ID</span><span class="spec-val">com.prayagi.netratrikaal</span></div>
+      <div class="spec-item"><span class="spec-label">Platform</span><span class="spec-val">Android 8.0+</span></div>
+      <div class="spec-item"><span class="spec-label">Price</span><span class="spec-val">Free, no ads</span></div>
+      <div class="spec-item"><span class="spec-label">Updates</span><span class="spec-val">Netra Ecosystem</span></div>
+    </div>
+  </article>
+  
+  <section aria-label="Install guidance">
+    <h2>Before installing</h2>
+    <p class="sub">Requires Android 8.0 or newer. You can check your Android version under Settings &gt; About phone before downloading. The download is only an APK file: whether your phone can run it, and the decision to install it, remain your responsibility.</p>
+    <p class="sub">Android only. On an Android phone the Open app button launches the app if it is installed; if Android cannot find it, you stay on this page to download it. Allow installs from your browser once if Android asks. Downloads started from this page are counted anonymously (no cookies, no personal data).</p>
+    
+    <p class="sub">Legal: <a href="../../legal/privacy-trikaal.html">Privacy policy</a> &middot; <a href="../../legal/data-safety.html#trikaal">Data safety</a> &middot; <a href="../../legal/">All legal documents</a></p>
+  </section>
+  <section aria-labelledby="switcher-heading">
+    <h2 id="switcher-heading">More Netra apps</h2>
+    <div id="app-switcher"><p class="sub">Loading app list...</p></div>
+  </section>
 </main>
-<script src="../app.js"></script><script src="../../analytics.js?v=20261103-privacyfix" defer></script>
+<footer class="site-foot">Netra Ecosystem · Netra by Prayagi Team · <a href="../../">Home</a> · <a href="../../legal/">Legal &amp; data</a></footer>
+<script src="../../netra-gh.js"></script><script src="../app.js"></script><script src="../../analytics.js?v=20261103-privacyfix" defer></script>
 </body>
 </html>

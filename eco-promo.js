@@ -7,15 +7,17 @@ var REPO="prayagi-store-and-services/netra-eco-app";
 var APK="https://github.com/"+REPO+"/releases/latest/download/app-release.apk";
 var foot=document.querySelector("footer");if(!foot||document.getElementById("eco-app-promo"))return;
 function mk(tag,css,txt){var e=document.createElement(tag);if(css)e.style.cssText=css;if(txt!=null)e.textContent=txt;return e}
-var sec=mk("section","background:var(--card,#121c30);border:1px solid var(--accent,#F59E0B);border-radius:16px;padding:18px;margin:16px auto;max-width:860px;color:var(--text,#e8eefc)");sec.id="eco-app-promo";sec.setAttribute("aria-label","Get the Netra Ecosystem app");
-sec.appendChild(mk("h2","margin:0 0 6px;font-size:1.15rem","Get the Netra Ecosystem app"));
-sec.appendChild(mk("p","margin:0 0 8px;font-size:.95rem","You do not need to visit the website. Install the Netra Ecosystem app and open, download and update every Netra app directly from your phone."));
-var info=mk("p","margin:0 0 10px;color:var(--mute,#9db0d0);font-size:.88rem","Checking the newest version...");sec.appendChild(info);
-var a=mk("a","display:inline-block;background:var(--accent,#F59E0B);color:#111;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 18px","Download Netra Ecosystem APK");a.href=APK;a.rel="noopener";sec.appendChild(a);
-sec.appendChild(mk("p","margin:10px 0 0;color:var(--mute,#9db0d0);font-size:.8rem","After installing, the app tells you when any Netra app has a new version. Android asks you once to allow installs from this source."));
+var sec=mk("section","background:var(--card,#111b2a);border:1px solid var(--line,#23344c);border-radius:18px;padding:24px;margin:24px auto;width:min(1200px,calc(100% - 32px));color:var(--text,#edf2f7)");sec.id="eco-app-promo";sec.setAttribute("aria-label","Get the Netra Ecosystem app");
+sec.appendChild(mk("h2","margin:0 0 8px;font-family:'Rozha One',Georgia,serif;font-weight:400;font-size:1.5rem","Get the Netra Ecosystem app"));
+sec.appendChild(mk("p","margin:0 0 8px;font-size:.95rem;color:var(--mute,#9fb0c4)","You do not need to visit the website. Install the Netra Ecosystem app and open, download and update every Netra app directly from your phone."));
+var info=mk("p","margin:0 0 14px;color:var(--mute,#9fb0c4);font-size:.88rem;font-variant-numeric:tabular-nums","Checking the newest version...");sec.appendChild(info);
+var a=mk("a","display:inline-flex;align-items:center;min-height:44px;background:var(--accent,#2bb5a0);color:var(--accent-ink,#041512);font-weight:650;text-decoration:none;border-radius:8px;padding:10px 18px","Download Netra Ecosystem APK");a.href=APK;a.rel="noopener";sec.appendChild(a);
+sec.appendChild(mk("p","margin:12px 0 0;color:var(--mute,#9fb0c4);font-size:.82rem","After installing, the app tells you when any Netra app has a new version. Android asks you once to allow installs from this source."));
 foot.parentNode.insertBefore(sec,foot);
 function size(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":Math.round(n/1024)+" KB"}
-fetch("https://api.github.com/repos/"+REPO+"/releases/latest?t="+Date.now(),{cache:"no-store",headers:{Accept:"application/vnd.github+json"}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+var relReq=(window.NetraGH&&typeof window.NetraGH.gh==="function")?window.NetraGH.gh("repos/"+REPO+"/releases/latest"):fetch("https://api.github.com/repos/"+REPO+"/releases/latest",{headers:{Accept:"application/vnd.github+json"}}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+relReq.then(function(j){
+ if(!j)throw 0;
  var asset=null;(j.assets||[]).forEach(function(x){if(x.name==="app-release.apk")asset=x});
  var named=null;(j.assets||[]).forEach(function(x){if(/\.apk$/i.test(x.name)&&x.name!=="app-release.apk"&&!named)named=x});if(named&&/^https:\/\/github\.com\/prayagi-store-and-services\//.test(named.browser_download_url))a.href=named.browser_download_url;
  var when="";try{when=new Date(j.published_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}catch(_){}
