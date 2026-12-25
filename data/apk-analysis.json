@@ -17,7 +17,7 @@
         "versionCode": 89,
         "minSdk": 24,
         "targetSdk": 36,
-        "debuggable": null,
+        "debuggable": false,
         "allowBackup": false,
         "exportedComponents": 9,
         "permissions": [
