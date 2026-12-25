@@ -134,7 +134,9 @@ def analyse(path):
         "versionCode": version_code,
         "minSdk": min_sdk,
         "targetSdk": target_sdk,
-        "debuggable": bool(debuggable) if debuggable is not None else None,
+        # Android's default when android:debuggable is absent is false, so a missing
+        # attribute is reported as False rather than null; the site schema needs a boolean.
+        "debuggable": bool(debuggable) if debuggable is not None else False,
         "allowBackup": bool(allow_backup) if allow_backup is not None else None,
         "exportedComponents": exported,
         "permissions": sorted(set(permissions)),
