@@ -235,13 +235,63 @@
     });
   }
 
+  function initCopyFeedButton() {
+    var btn = document.getElementById("copy-feed-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var url = "https://prayagi-store-and-services.github.io/netra-eco/feed.xml";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          btn.textContent = "Copied RSS URL";
+          setTimeout(function () { btn.textContent = "Copy Feed URL"; }, 1800);
+        }).catch(function () {});
+      }
+    });
+  }
+
+  function initFeedBackgroundChecker() {
+    var feedSection = document.getElementById("changelog-feed");
+    if (!feedSection) return;
+
+    fetch("feed.xml", { cache: "no-store" }).then(function (r) {
+      return r.text();
+    }).then(function (xmlText) {
+      var match = xmlText.match(/<lastBuildDate>([\s\S]*?)<\/lastBuildDate>/i);
+      if (!match) return;
+      var buildDate = match[1].trim();
+      var seenDate = null;
+      try { seenDate = localStorage.getItem("netra_seen_feed_date"); } catch (e) {}
+
+      if (seenDate && seenDate !== buildDate) {
+        var banner = document.createElement("div");
+        banner.className = "feed-update-banner";
+        banner.style.cssText = "margin-top:12px;padding:12px 14px;border-radius:8px;background:rgba(16,185,129,0.15);border:1px solid #10b981;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:0.9rem;";
+        banner.innerHTML = "<span><strong>New app releases or security updates detected!</strong> The RSS feed and changelog have been updated.</span><button type=\"button\" class=\"copy-btn\" id=\"dismiss-feed-banner\">Dismiss</button>";
+        feedSection.appendChild(banner);
+        var dismissBtn = banner.querySelector("#dismiss-feed-banner");
+        if (dismissBtn) {
+          dismissBtn.addEventListener("click", function () {
+            try { localStorage.setItem("netra_seen_feed_date", buildDate); } catch (e) {}
+            banner.remove();
+          });
+        }
+      } else if (!seenDate) {
+        try { localStorage.setItem("netra_seen_feed_date", buildDate); } catch (e) {}
+      }
+    }).catch(function () {});
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       initCatalogEnhancements();
       initRefreshButton();
+      initCopyFeedButton();
+      initFeedBackgroundChecker();
     });
   } else {
     initCatalogEnhancements();
     initRefreshButton();
+    initCopyFeedButton();
+    initFeedBackgroundChecker();
   }
 })();
