@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-24T18:15:00Z",
+  "generatedAt": "2026-12-25T09:30:00Z",
   "note": "Generated from the bytes this site serves. A served file whose SHA-256 does not match its release record is blocked, never offered.",
   "pins": {
     "netra-hub": {
-      "tag": "v1.5.12",
+      "tag": "v1.5.13",
       "asset": "app-release.apk",
       "size": 4472058,
-      "digest": "sha256:7a4d1a52fc215727a593afa7597849996779f82d22319b45491a106bbadae21b",
-      "url": "https://github.com/prayagi-store-and-services/netra-hub/releases/download/v1.5.12/app-release.apk"
+      "digest": "sha256:f30a94b4441ab18181862f08f8e65c71bd0df43dd3c0ae9a8cfde70b308e579b",
+      "url": "https://github.com/prayagi-store-and-services/netra-hub/releases/download/v1.5.13/app-release.apk"
     }
   },
   "served": {
