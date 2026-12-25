@@ -34,6 +34,7 @@
       <a href="./">Home</a>
       <a href="./#released-apps">All apps</a>
       <a href="./#roadmap">Roadmap</a>
+      <a href="feed.xml">RSS Feed</a>
       <a href="legal/">Legal</a>
     </nav>
     <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch color theme"><span data-theme-label>Light</span></button>
@@ -56,11 +57,18 @@
         <option value="26">Android 8.0+ (SDK 26+)</option>
         <option value="24">Android 7.0+ (SDK 24+)</option>
       </select>
+      <select id="sec-sort" aria-label="Sort apps">
+        <option value="name">Sort: Name (A-Z)</option>
+        <option value="risk-asc">Sort: Risk (Low to High)</option>
+        <option value="risk-desc">Sort: Risk (High to Low)</option>
+        <option value="sdk-desc">Sort: Android SDK (Newest first)</option>
+        <option value="sdk-asc">Sort: Android SDK (Oldest first)</option>
+      </select>
     </div>
   </div>
   <section class="security-grid" id="sec-grid">
     
-      <article class="security-card" data-code="bspn" data-min-sdk="24" data-risk="low-risk">
+      <article class="security-card" data-code="bspn" data-min-sdk="24" data-risk-val="1" data-risk="low-risk">
         <div class="security-card-header">
           <div>
             <h3><a href="app/bspn/">Netra Battery Sentinel Pro</a></h3>
@@ -85,7 +93,7 @@
         </div>
       </article>
     
-      <article class="security-card" data-code="kbc" data-min-sdk="24" data-risk="low-risk">
+      <article class="security-card" data-code="kbc" data-min-sdk="24" data-risk-val="1" data-risk="low-risk">
         <div class="security-card-header">
           <div>
             <h3><a href="app/kbc/">Netra KBC</a></h3>
@@ -110,7 +118,7 @@
         </div>
       </article>
     
-      <article class="security-card" data-code="hub" data-min-sdk="24" data-risk="medium-risk">
+      <article class="security-card" data-code="hub" data-min-sdk="24" data-risk-val="2" data-risk="medium-risk">
         <div class="security-card-header">
           <div>
             <h3><a href="app/hub/">Netra Human Safety</a></h3>
@@ -135,7 +143,7 @@
         </div>
       </article>
     
-      <article class="security-card" data-code="privacy" data-min-sdk="24" data-risk="low-risk">
+      <article class="security-card" data-code="privacy" data-min-sdk="24" data-risk-val="1" data-risk="low-risk">
         <div class="security-card-header">
           <div>
             <h3><a href="app/privacy/">Netra Privacy Guard</a></h3>
@@ -160,7 +168,7 @@
         </div>
       </article>
     
-      <article class="security-card" data-code="trikaal" data-min-sdk="26" data-risk="low-risk">
+      <article class="security-card" data-code="trikaal" data-min-sdk="26" data-risk-val="1" data-risk="low-risk">
         <div class="security-card-header">
           <div>
             <h3><a href="app/trikaal/">Netra Trikaal</a></h3>
@@ -185,7 +193,7 @@
         </div>
       </article>
     
-      <article class="security-card" data-code="player" data-min-sdk="26" data-risk="low-risk">
+      <article class="security-card" data-code="player" data-min-sdk="26" data-risk-val="1" data-risk="low-risk">
         <div class="security-card-header">
           <div>
             <h3><a href="app/player/">Netra Player</a></h3>
@@ -210,7 +218,7 @@
         </div>
       </article>
     
-      <article class="security-card" data-code="eco" data-min-sdk="26" data-risk="low-risk">
+      <article class="security-card" data-code="eco" data-min-sdk="26" data-risk-val="1" data-risk="low-risk">
         <div class="security-card-header">
           <div>
             <h3><a href="app/eco/">Netra Ecosystem</a></h3>
@@ -235,7 +243,7 @@
         </div>
       </article>
     
-      <article class="security-card" data-code="charge" data-min-sdk="26" data-risk="low-risk">
+      <article class="security-card" data-code="charge" data-min-sdk="26" data-risk-val="1" data-risk="low-risk">
         <div class="security-card-header">
           <div>
             <h3><a href="app/charge/">Netra Sentinel Lite</a></h3>
@@ -260,7 +268,7 @@
         </div>
       </article>
     
-      <article class="security-card" data-code="guardian" data-min-sdk="24" data-risk="low-risk">
+      <article class="security-card" data-code="guardian" data-min-sdk="24" data-risk-val="1" data-risk="low-risk">
         <div class="security-card-header">
           <div>
             <h3><a href="app/guardian/">Netra Battery Guardian</a></h3>
@@ -298,12 +306,16 @@
   var search = document.getElementById('sec-search');
   var riskFilter = document.getElementById('sec-risk-filter');
   var sdkFilter = document.getElementById('sec-sdk-filter');
-  var cards = document.querySelectorAll('.security-card');
+  var sortSelect = document.getElementById('sec-sort');
+  var grid = document.getElementById('sec-grid');
 
-  function filterCards() {
+  function filterAndSortCards() {
     var q = (search.value || '').toLowerCase();
     var r = riskFilter.value;
     var s = sdkFilter.value;
+    var sortVal = sortSelect.value;
+    var cards = Array.from(grid.querySelectorAll('.security-card'));
+
     cards.forEach(function(card) {
       var text = card.textContent.toLowerCase();
       var risk = card.getAttribute('data-risk');
@@ -313,10 +325,31 @@
       var matchS = s === 'all' || parseInt(sdk, 10) >= parseInt(s, 10);
       card.hidden = !(matchQ && matchR && matchS);
     });
+
+    cards.sort(function(a, b) {
+      if (sortVal === 'risk-asc') {
+        return parseInt(a.getAttribute('data-risk-val'), 10) - parseInt(b.getAttribute('data-risk-val'), 10);
+      }
+      if (sortVal === 'risk-desc') {
+        return parseInt(b.getAttribute('data-risk-val'), 10) - parseInt(a.getAttribute('data-risk-val'), 10);
+      }
+      if (sortVal === 'sdk-asc') {
+        return parseInt(a.getAttribute('data-min-sdk'), 10) - parseInt(b.getAttribute('data-min-sdk'), 10);
+      }
+      if (sortVal === 'sdk-desc') {
+        return parseInt(b.getAttribute('data-min-sdk'), 10) - parseInt(a.getAttribute('data-min-sdk'), 10);
+      }
+      return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent);
+    });
+
+    cards.forEach(function(card) {
+      grid.appendChild(card);
+    });
   }
-  if (search) search.addEventListener('input', filterCards);
-  if (riskFilter) riskFilter.addEventListener('change', filterCards);
-  if (sdkFilter) sdkFilter.addEventListener('change', filterCards);
+  if (search) search.addEventListener('input', filterAndSortCards);
+  if (riskFilter) riskFilter.addEventListener('change', filterAndSortCards);
+  if (sdkFilter) sdkFilter.addEventListener('change', filterAndSortCards);
+  if (sortSelect) sortSelect.addEventListener('change', filterAndSortCards);
 })();
 </script>
 <script src="analytics.js?v=20261103-privacyfix" defer></script>

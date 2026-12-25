@@ -15,9 +15,10 @@ function generateSecurityDashboard() {
     const minSdk = an.minSdk || 24;
     const minAndroidLabel = minSdk >= 26 ? 'Android 8.0+' : (minSdk >= 24 ? 'Android 7.0+' : 'Android 5.0+');
     const riskLevel = (an.debuggable || an.exportedComponents > 8) ? 'Medium Risk' : 'Low Risk';
+    const riskVal = riskLevel === 'Low Risk' ? 1 : 2;
     const riskClass = riskLevel === 'Low Risk' ? 'risk-low' : 'risk-med';
     return `
-      <article class="security-card" data-code="${esc(p.code)}" data-min-sdk="${minSdk}" data-risk="${riskLevel.toLowerCase().replace(/\s+/g, '-')}">
+      <article class="security-card" data-code="${esc(p.code)}" data-min-sdk="${minSdk}" data-risk-val="${riskVal}" data-risk="${riskLevel.toLowerCase().replace(/\s+/g, '-')}">
         <div class="security-card-header">
           <div>
             <h3><a href="app/${esc(p.code)}/">${esc(p.name)}</a></h3>
@@ -80,6 +81,7 @@ function generateSecurityDashboard() {
       <a href="./">Home</a>
       <a href="./#released-apps">All apps</a>
       <a href="./#roadmap">Roadmap</a>
+      <a href="feed.xml">RSS Feed</a>
       <a href="legal/">Legal</a>
     </nav>
     <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch color theme"><span data-theme-label>Light</span></button>
@@ -102,6 +104,13 @@ function generateSecurityDashboard() {
         <option value="26">Android 8.0+ (SDK 26+)</option>
         <option value="24">Android 7.0+ (SDK 24+)</option>
       </select>
+      <select id="sec-sort" aria-label="Sort apps">
+        <option value="name">Sort: Name (A-Z)</option>
+        <option value="risk-asc">Sort: Risk (Low to High)</option>
+        <option value="risk-desc">Sort: Risk (High to Low)</option>
+        <option value="sdk-desc">Sort: Android SDK (Newest first)</option>
+        <option value="sdk-asc">Sort: Android SDK (Oldest first)</option>
+      </select>
     </div>
   </div>
   <section class="security-grid" id="sec-grid">
@@ -119,12 +128,16 @@ function generateSecurityDashboard() {
   var search = document.getElementById('sec-search');
   var riskFilter = document.getElementById('sec-risk-filter');
   var sdkFilter = document.getElementById('sec-sdk-filter');
-  var cards = document.querySelectorAll('.security-card');
+  var sortSelect = document.getElementById('sec-sort');
+  var grid = document.getElementById('sec-grid');
 
-  function filterCards() {
+  function filterAndSortCards() {
     var q = (search.value || '').toLowerCase();
     var r = riskFilter.value;
     var s = sdkFilter.value;
+    var sortVal = sortSelect.value;
+    var cards = Array.from(grid.querySelectorAll('.security-card'));
+
     cards.forEach(function(card) {
       var text = card.textContent.toLowerCase();
       var risk = card.getAttribute('data-risk');
@@ -134,10 +147,31 @@ function generateSecurityDashboard() {
       var matchS = s === 'all' || parseInt(sdk, 10) >= parseInt(s, 10);
       card.hidden = !(matchQ && matchR && matchS);
     });
+
+    cards.sort(function(a, b) {
+      if (sortVal === 'risk-asc') {
+        return parseInt(a.getAttribute('data-risk-val'), 10) - parseInt(b.getAttribute('data-risk-val'), 10);
+      }
+      if (sortVal === 'risk-desc') {
+        return parseInt(b.getAttribute('data-risk-val'), 10) - parseInt(a.getAttribute('data-risk-val'), 10);
+      }
+      if (sortVal === 'sdk-asc') {
+        return parseInt(a.getAttribute('data-min-sdk'), 10) - parseInt(b.getAttribute('data-min-sdk'), 10);
+      }
+      if (sortVal === 'sdk-desc') {
+        return parseInt(b.getAttribute('data-min-sdk'), 10) - parseInt(a.getAttribute('data-min-sdk'), 10);
+      }
+      return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent);
+    });
+
+    cards.forEach(function(card) {
+      grid.appendChild(card);
+    });
   }
-  if (search) search.addEventListener('input', filterCards);
-  if (riskFilter) riskFilter.addEventListener('change', filterCards);
-  if (sdkFilter) sdkFilter.addEventListener('change', filterCards);
+  if (search) search.addEventListener('input', filterAndSortCards);
+  if (riskFilter) riskFilter.addEventListener('change', filterAndSortCards);
+  if (sdkFilter) sdkFilter.addEventListener('change', filterAndSortCards);
+  if (sortSelect) sortSelect.addEventListener('change', filterAndSortCards);
 })();
 </script>
 <script src="analytics.js?v=20261103-privacyfix" defer></script>
