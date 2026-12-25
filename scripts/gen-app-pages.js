@@ -54,6 +54,130 @@ function initials(name) {
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[1][0]).toUpperCase();
 }
+function securityBadgeSection(p) {
+  const app = analysis[p.code];
+  if (!app || !app.analysis) return '';
+  const a = app.analysis;
+  const isVerified = app.digestMatchesRelease !== false;
+  return `
+  <section aria-labelledby="security-badge-heading">
+    <h2 id="security-badge-heading">Verified Security &amp; Integrity</h2>
+    <div class="security-badge-box">
+      <div class="security-badge-header">
+        <span class="security-badge-dot${isVerified ? '' : ' warn'}"></span>
+        <span>${isVerified ? 'VERIFIED CRYPTOGRAPHIC INTEGRITY' : 'WARNING: HOSTED FILE MISMATCH'}</span>
+      </div>
+      <p class="sub">${isVerified ? 'Cryptographic checksum (SHA-256) matches the official published GitHub release asset.' : esc(app.note || 'The served file does not match the published release checksum.')}</p>
+      <div class="security-details-grid">
+        <div class="security-spec"><span>Version Name</span><span>${esc(a.versionName)} (vCode ${a.versionCode})</span></div>
+        <div class="security-spec"><span>APK Size</span><span>${(a.size / 1048576).toFixed(1)} MB (${a.size.toLocaleString()} bytes)</span></div>
+        <div class="security-spec"><span>Package ID</span><span>${esc(a.package)}</span></div>
+        <div class="security-spec"><span>Min Android</span><span>Android ${a.minSdk} (Target ${a.targetSdk})</span></div>
+        <div class="security-spec"><span>Debug Build</span><span>${a.debuggable ? 'Yes (Warning)' : 'No (Production)'}</span></div>
+        <div class="security-spec"><span>Backup Allowed</span><span>${a.allowBackup ? 'Yes' : 'No'}</span></div>
+        <div class="security-spec"><span>Exported Components</span><span>${a.exportedComponents}</span></div>
+        <div class="security-spec"><span>Malware Scan</span><span>${esc(a.malwareScan || 'NOT SCANNED')}</span></div>
+      </div>
+      <div style="margin-top: 12px; font-size: 0.8rem; font-family: ui-monospace, monospace; word-break: break-all; color: var(--mute);">
+        SHA-256: ${esc(a.sha256)}
+      </div>
+    </div>
+  </section>`;
+}
+
+function permissionAccordionSection(p) {
+  const app = analysis[p.code];
+  if (!app || !app.analysis || !Array.isArray(app.analysis.permissions) || !app.analysis.permissions.length) return '';
+  const perms = app.analysis.permissions;
+  return `
+  <section aria-labelledby="permissions-heading">
+    <h2 id="permissions-heading">Permission Intelligence (${perms.length})</h2>
+    <p class="sub">Raw Android permissions declared in the APK manifest, translated into plain-language explanations.</p>
+    <div class="permissions-accordion-container">
+      ${perms.map(perm => {
+        const info = meanings[perm] || { title: perm.split('.').pop(), meaning: 'No plain-language definition recorded yet for this permission.', protection: 'normal', category: 'general' };
+        const protClass = ['normal', 'dangerous', 'special', 'signature'].includes(info.protection) ? info.protection : 'normal';
+        return `
+          <details class="perm-details">
+            <summary class="perm-summary">
+              <div class="perm-title-group">
+                <span class="perm-badge ${protClass}">${esc(info.protection)}</span>
+                <strong>${esc(info.title)}</strong>
+                <span class="perm-raw">${esc(perm)}</span>
+              </div>
+            </summary>
+            <div class="perm-body">
+              <p><strong>Plain-language meaning:</strong> ${esc(info.meaning)}</p>
+              <p class="sub" style="margin-top: 6px;">Category: <code>${esc(info.category || 'general')}</code> &middot; Protection level: <code>${esc(info.protection)}</code></p>
+            </div>
+          </details>`;
+      }).join('')}
+    </div>
+  </section>`;
+}
+
+function securityBadgeSection(p) {
+  const app = analysis[p.code];
+  if (!app || !app.analysis) return '';
+  const a = app.analysis;
+  const isVerified = app.digestMatchesRelease !== false;
+  return `
+  <section aria-labelledby="security-badge-heading">
+    <h2 id="security-badge-heading">Verified Security &amp; Integrity</h2>
+    <div class="security-badge-box">
+      <div class="security-badge-header">
+        <span class="security-badge-dot${isVerified ? '' : ' warn'}"></span>
+        <span>${isVerified ? 'VERIFIED CRYPTOGRAPHIC INTEGRITY' : 'WARNING: HOSTED FILE MISMATCH'}</span>
+      </div>
+      <p class="sub">${isVerified ? 'Cryptographic checksum (SHA-256) matches the official published GitHub release asset.' : esc(app.note || 'The served file does not match the published release checksum.')}</p>
+      <div class="security-details-grid">
+        <div class="security-spec"><span>Version Name</span><span>${esc(a.versionName)} (vCode ${a.versionCode})</span></div>
+        <div class="security-spec"><span>APK Size</span><span>${(a.size / 1048576).toFixed(1)} MB (${a.size.toLocaleString()} bytes)</span></div>
+        <div class="security-spec"><span>Package ID</span><span>${esc(a.package)}</span></div>
+        <div class="security-spec"><span>Min Android</span><span>Android ${a.minSdk} (Target ${a.targetSdk})</span></div>
+        <div class="security-spec"><span>Debug Build</span><span>${a.debuggable ? 'Yes (Warning)' : 'No (Production)'}</span></div>
+        <div class="security-spec"><span>Backup Allowed</span><span>${a.allowBackup ? 'Yes' : 'No'}</span></div>
+        <div class="security-spec"><span>Exported Components</span><span>${a.exportedComponents}</span></div>
+        <div class="security-spec"><span>Malware Scan</span><span>${esc(a.malwareScan || 'NOT SCANNED')}</span></div>
+      </div>
+      <div style="margin-top: 12px; font-size: 0.8rem; font-family: ui-monospace, monospace; word-break: break-all; color: var(--mute);">
+        SHA-256: ${esc(a.sha256)}
+      </div>
+    </div>
+  </section>`;
+}
+
+function permissionAccordionSection(p) {
+  const app = analysis[p.code];
+  if (!app || !app.analysis || !Array.isArray(app.analysis.permissions) || !app.analysis.permissions.length) return '';
+  const perms = app.analysis.permissions;
+  return `
+  <section aria-labelledby="permissions-heading">
+    <h2 id="permissions-heading">Permission Intelligence (${perms.length})</h2>
+    <p class="sub">Raw Android permissions declared in the APK manifest, translated into plain-language explanations.</p>
+    <div class="permissions-accordion-container">
+      ${perms.map(perm => {
+        const info = meanings[perm] || { title: perm.split('.').pop(), meaning: 'No plain-language definition recorded yet for this permission.', protection: 'normal', category: 'general' };
+        const protClass = ['normal', 'dangerous', 'special', 'signature'].includes(info.protection) ? info.protection : 'normal';
+        return `
+          <details class="perm-details">
+            <summary class="perm-summary">
+              <div class="perm-title-group">
+                <span class="perm-badge ${protClass}">${esc(info.protection)}</span>
+                <strong>${esc(info.title)}</strong>
+                <span class="perm-raw">${esc(perm)}</span>
+              </div>
+            </summary>
+            <div class="perm-body">
+              <p><strong>Plain-language meaning:</strong> ${esc(info.meaning)}</p>
+              <p class="sub" style="margin-top: 6px;">Category: <code>${esc(info.category || 'general')}</code> &middot; Protection level: <code>${esc(info.protection)}</code></p>
+            </div>
+          </details>`;
+      }).join('')}
+    </div>
+  </section>`;
+}
+
 function page(p) {
   const hub = p.repo === "prayagi-store-and-services/netra-hub";
   const notice = "Includes official IMD subdivision / NDMA CAP reports matched on the phone. Green reports stay silent; verified Yellow, Orange and Red IMD warnings can notify and speak. Checks are about 30 minutes, subject to Android delays, not every forecast or district nowcast. Beta/testing, not an emergency-service replacement; physical-phone delivery unverified. Hub does not download or install APKs. Updates are handled through Netra Ecosystem only. Older builds are not offered.";
@@ -113,6 +237,10 @@ ${structuredData(p)}
     </div>
   </article>
   ${Array.isArray(p.releaseInfo) ? `<section aria-labelledby="release-notes"><h2 id="release-notes">Release information</h2>${p.releaseInfo.map(line => `<p>${esc(line)}</p>`).join("\n")}</section>` : ""}
+  ${securityBadgeSection(p)}
+  ${permissionAccordionSection(p)}
+  ${securityBadgeSection(p)}
+  ${permissionAccordionSection(p)}
   <section aria-label="Install guidance">
     <h2>Before installing</h2>
     ${p.minAndroid ? `<p class="sub">Requires Android ${esc(p.minAndroid)} or newer. You can check your Android version under Settings &gt; About phone before downloading. The download is only an APK file: whether your phone can run it, and the decision to install it, remain your responsibility.</p>` : ""}
