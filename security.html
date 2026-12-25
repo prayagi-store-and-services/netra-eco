@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com https://firestore.googleapis.com https://*.google-analytics.com https://clarity.ms https://*.clarity.ms; frame-src 'none'; media-src 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="framebust.js"></script><script src="netra-theme.js"></script><script src="counter.js"></script><script src="https://prayagi-store-and-services.github.io/netra-eco/geoblock.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security Trust Dashboard - Netra Ecosystem</title>
+<meta name="description" content="Automated cryptographic checksum verification, APK manifest static analysis, package integrity, and risk comparison for all Netra Ecosystem apps.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="site.css">
+<style>
+.security-hero{padding:32px 0 20px}
+.security-filters{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;align-items:center}
+.security-filters select, .security-filters input{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+.security-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+.security-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.security-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.security-card h3{margin:0 0 4px;font-size:1.2rem;font-family:'Rozha One',serif}
+.security-meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;font-size:0.86rem;color:var(--mute)}
+.security-meta-grid strong{color:var(--text)}
+.sha-box{background:var(--bg-subtle);padding:8px 10px;border-radius:6px;font-family:monospace;font-size:0.75rem;word-break:break-all;color:var(--mute)}
+.badge{padding:4px 8px;border-radius:6px;font-size:0.75rem;font-weight:700;text-transform:uppercase}
+.risk-low{background:rgba(16,185,129,0.15);color:#10b981}
+.risk-med{background:rgba(245,158,11,0.15);color:#f59e0b}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="./"><img src="logo.svg" alt="Netra Ecosystem logo"><span>Netra Ecosystem</span></a>
+    <nav class="top-nav" aria-label="Site navigation">
+      <a href="./">Home</a>
+      <a href="./#released-apps">All apps</a>
+      <a href="./#roadmap">Roadmap</a>
+      <a href="legal/">Legal</a>
+    </nav>
+    <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch color theme"><span data-theme-label>Light</span></button>
+  </div>
+</header>
+<main>
+  <div class="security-hero">
+    <p class="back"><a href="./">&larr; Back to Netra Ecosystem</a></p>
+    <h1>Security Trust Dashboard</h1>
+    <p class="sub">Automated cryptographic checksum verification, APK manifest static analysis, package integrity, and risk comparison across all 9 Netra Ecosystem applications.</p>
+    <div class="security-filters">
+      <input type="text" id="sec-search" placeholder="Search apps or package ID..." aria-label="Search apps">
+      <select id="sec-risk-filter" aria-label="Filter by risk level">
+        <option value="all">All risk levels</option>
+        <option value="low-risk">Low risk</option>
+        <option value="medium-risk">Medium risk</option>
+      </select>
+      <select id="sec-sdk-filter" aria-label="Filter by minimum Android">
+        <option value="all">All Android versions</option>
+        <option value="26">Android 8.0+ (SDK 26+)</option>
+        <option value="24">Android 7.0+ (SDK 24+)</option>
+      </select>
+    </div>
+  </div>
+  <section class="security-grid" id="sec-grid">
+    
+      <article class="security-card" data-code="bspn" data-min-sdk="24" data-risk="low-risk">
+        <div class="security-card-header">
+          <div>
+            <h3><a href="app/bspn/">Netra Battery Sentinel Pro</a></h3>
+            <p class="sub">Package: <code>com.aistudio.batterysentinel.ntra</code> &middot; Version 2.2.49</p>
+          </div>
+          <span class="badge risk-low">Low Risk</span>
+        </div>
+        <div class="security-meta-grid">
+          <div><strong>Integrity:</strong> <span style="color:var(--accent)">Verified SHA-256</span></div>
+          <div><strong>Min Android:</strong> Android 7.0+ (SDK 24)</div>
+          <div><strong>APK Size:</strong> 16.9 MB</div>
+          <div><strong>Debug Build:</strong> No (Production)</div>
+          <div><strong>Backup Allowed:</strong> No</div>
+          <div><strong>Exported Components:</strong> 7</div>
+          <div><strong>Permissions:</strong> 23 declared</div>
+          <div><strong>Malware Scan:</strong> not scanned</div>
+        </div>
+        <div class="sha-box">SHA-256: <code>0aad056e516252d33fc6658e442891893f855bfca911e6e4704d0be03f319f49</code></div>
+        <div class="card-actions" style="margin-top:12px;">
+          <a class="btn" href="app/bspn/">View details &amp; permissions</a>
+          <a class="btn btn2" href="https://github.com/prayagi-store-and-services/-Battery-Sentinel-Pro-Netra/releases/tag/v2.2.49" target="_blank" rel="noopener">GitHub Release</a>
+        </div>
+      </article>
+    
+      <article class="security-card" data-code="kbc" data-min-sdk="24" data-risk="low-risk">
+        <div class="security-card-header">
+          <div>
+            <h3><a href="app/kbc/">Netra KBC</a></h3>
+            <p class="sub">Package: <code>com.aistudio.reasoningquiz.tark</code> &middot; Version 1.1.44</p>
+          </div>
+          <span class="badge risk-low">Low Risk</span>
+        </div>
+        <div class="security-meta-grid">
+          <div><strong>Integrity:</strong> <span style="color:var(--accent)">Verified SHA-256</span></div>
+          <div><strong>Min Android:</strong> Android 7.0+ (SDK 24)</div>
+          <div><strong>APK Size:</strong> 17.0 MB</div>
+          <div><strong>Debug Build:</strong> No (Production)</div>
+          <div><strong>Backup Allowed:</strong> No</div>
+          <div><strong>Exported Components:</strong> 6</div>
+          <div><strong>Permissions:</strong> 8 declared</div>
+          <div><strong>Malware Scan:</strong> not scanned</div>
+        </div>
+        <div class="sha-box">SHA-256: <code>b118587a302e2d0a7a87d9bca5a767064a5b9208970d8e49aa91fc737748022e</code></div>
+        <div class="card-actions" style="margin-top:12px;">
+          <a class="btn" href="app/kbc/">View details &amp; permissions</a>
+          <a class="btn btn2" href="https://github.com/prayagi-store-and-services/KBC/releases/tag/v1.1.44" target="_blank" rel="noopener">GitHub Release</a>
+        </div>
+      </article>
+    
+      <article class="security-card" data-code="hub" data-min-sdk="24" data-risk="medium-risk">
+        <div class="security-card-header">
+          <div>
+            <h3><a href="app/hub/">Netra Human Safety</a></h3>
+            <p class="sub">Package: <code>com.aistudio.netrasensorhub.kxmpzq</code> &middot; Version 1.5.12</p>
+          </div>
+          <span class="badge risk-med">Medium Risk</span>
+        </div>
+        <div class="security-meta-grid">
+          <div><strong>Integrity:</strong> <span style="color:var(--accent)">Verified SHA-256</span></div>
+          <div><strong>Min Android:</strong> Android 7.0+ (SDK 24)</div>
+          <div><strong>APK Size:</strong> 4.3 MB</div>
+          <div><strong>Debug Build:</strong> No (Production)</div>
+          <div><strong>Backup Allowed:</strong> No</div>
+          <div><strong>Exported Components:</strong> 9</div>
+          <div><strong>Permissions:</strong> 24 declared</div>
+          <div><strong>Malware Scan:</strong> not scanned</div>
+        </div>
+        <div class="sha-box">SHA-256: <code>7a4d1a52fc215727a593afa7597849996779f82d22319b45491a106bbadae21b</code></div>
+        <div class="card-actions" style="margin-top:12px;">
+          <a class="btn" href="app/hub/">View details &amp; permissions</a>
+          <a class="btn btn2" href="https://github.com/prayagi-store-and-services/netra-hub/releases/tag/v1.5.12" target="_blank" rel="noopener">GitHub Release</a>
+        </div>
+      </article>
+    
+      <article class="security-card" data-code="privacy" data-min-sdk="24" data-risk="low-risk">
+        <div class="security-card-header">
+          <div>
+            <h3><a href="app/privacy/">Netra Privacy Guard</a></h3>
+            <p class="sub">Package: <code>com.aistudio.sensorguard.prvsec</code> &middot; Version 1.4.33</p>
+          </div>
+          <span class="badge risk-low">Low Risk</span>
+        </div>
+        <div class="security-meta-grid">
+          <div><strong>Integrity:</strong> <span style="color:var(--accent)">Verified SHA-256</span></div>
+          <div><strong>Min Android:</strong> Android 7.0+ (SDK 24)</div>
+          <div><strong>APK Size:</strong> 34.6 MB</div>
+          <div><strong>Debug Build:</strong> No (Production)</div>
+          <div><strong>Backup Allowed:</strong> No</div>
+          <div><strong>Exported Components:</strong> 8</div>
+          <div><strong>Permissions:</strong> 15 declared</div>
+          <div><strong>Malware Scan:</strong> not scanned</div>
+        </div>
+        <div class="sha-box">SHA-256: <code>eb8d7eadd3753f72409f80ae307aeb75286be63c8b554a41a3b9d417b77338e1</code></div>
+        <div class="card-actions" style="margin-top:12px;">
+          <a class="btn" href="app/privacy/">View details &amp; permissions</a>
+          <a class="btn btn2" href="https://github.com/prayagi-store-and-services/prayagi-Privacy-/releases/tag/v1.4.33" target="_blank" rel="noopener">GitHub Release</a>
+        </div>
+      </article>
+    
+      <article class="security-card" data-code="trikaal" data-min-sdk="26" data-risk="low-risk">
+        <div class="security-card-header">
+          <div>
+            <h3><a href="app/trikaal/">Netra Trikaal</a></h3>
+            <p class="sub">Package: <code>com.prayagi.netratrikaal</code> &middot; Version 1.0.24</p>
+          </div>
+          <span class="badge risk-low">Low Risk</span>
+        </div>
+        <div class="security-meta-grid">
+          <div><strong>Integrity:</strong> <span style="color:var(--accent)">Verified SHA-256</span></div>
+          <div><strong>Min Android:</strong> Android 8.0+ (SDK 26)</div>
+          <div><strong>APK Size:</strong> 8.2 MB</div>
+          <div><strong>Debug Build:</strong> No (Production)</div>
+          <div><strong>Backup Allowed:</strong> No</div>
+          <div><strong>Exported Components:</strong> 4</div>
+          <div><strong>Permissions:</strong> 8 declared</div>
+          <div><strong>Malware Scan:</strong> not scanned</div>
+        </div>
+        <div class="sha-box">SHA-256: <code>2a3b24c55ef7086dd52bc12d27d627d77f316d36b120f90ea88af210e26ea0c7</code></div>
+        <div class="card-actions" style="margin-top:12px;">
+          <a class="btn" href="app/trikaal/">View details &amp; permissions</a>
+          <a class="btn btn2" href="https://github.com/prayagi-store-and-services/netra-trikaal/releases/tag/v1.0.24" target="_blank" rel="noopener">GitHub Release</a>
+        </div>
+      </article>
+    
+      <article class="security-card" data-code="player" data-min-sdk="26" data-risk="low-risk">
+        <div class="security-card-header">
+          <div>
+            <h3><a href="app/player/">Netra Player</a></h3>
+            <p class="sub">Package: <code>com.prayagi.netraplayer</code> &middot; Version 1.1.24</p>
+          </div>
+          <span class="badge risk-low">Low Risk</span>
+        </div>
+        <div class="security-meta-grid">
+          <div><strong>Integrity:</strong> <span style="color:var(--accent)">Verified SHA-256</span></div>
+          <div><strong>Min Android:</strong> Android 8.0+ (SDK 26)</div>
+          <div><strong>APK Size:</strong> 9.7 MB</div>
+          <div><strong>Debug Build:</strong> No (Production)</div>
+          <div><strong>Backup Allowed:</strong> No</div>
+          <div><strong>Exported Components:</strong> 7</div>
+          <div><strong>Permissions:</strong> 9 declared</div>
+          <div><strong>Malware Scan:</strong> not scanned</div>
+        </div>
+        <div class="sha-box">SHA-256: <code>d5933cb9f2497b2c373f2c9d1fc8191221fb98f962cb19d8e8cb00efe9be4561</code></div>
+        <div class="card-actions" style="margin-top:12px;">
+          <a class="btn" href="app/player/">View details &amp; permissions</a>
+          <a class="btn btn2" href="https://github.com/prayagi-store-and-services/netra-player/releases/tag/v1.1.24" target="_blank" rel="noopener">GitHub Release</a>
+        </div>
+      </article>
+    
+      <article class="security-card" data-code="eco" data-min-sdk="26" data-risk="low-risk">
+        <div class="security-card-header">
+          <div>
+            <h3><a href="app/eco/">Netra Ecosystem</a></h3>
+            <p class="sub">Package: <code>com.prayagi.netraeco</code> &middot; Version 1.3.4</p>
+          </div>
+          <span class="badge risk-low">Low Risk</span>
+        </div>
+        <div class="security-meta-grid">
+          <div><strong>Integrity:</strong> <span style="color:var(--accent)">Verified SHA-256</span></div>
+          <div><strong>Min Android:</strong> Android 8.0+ (SDK 26)</div>
+          <div><strong>APK Size:</strong> 7.1 MB</div>
+          <div><strong>Debug Build:</strong> No (Production)</div>
+          <div><strong>Backup Allowed:</strong> No</div>
+          <div><strong>Exported Components:</strong> 5</div>
+          <div><strong>Permissions:</strong> 11 declared</div>
+          <div><strong>Malware Scan:</strong> not scanned</div>
+        </div>
+        <div class="sha-box">SHA-256: <code>0029aa57d2fe9b18ca2c53032e4df5fd7ee8eeadc65c92781853d890a5f12ba2</code></div>
+        <div class="card-actions" style="margin-top:12px;">
+          <a class="btn" href="app/eco/">View details &amp; permissions</a>
+          <a class="btn btn2" href="https://github.com/prayagi-store-and-services/netra-eco-app/releases/tag/v1.3.4" target="_blank" rel="noopener">GitHub Release</a>
+        </div>
+      </article>
+    
+      <article class="security-card" data-code="charge" data-min-sdk="26" data-risk="low-risk">
+        <div class="security-card-header">
+          <div>
+            <h3><a href="app/charge/">Netra Sentinel Lite</a></h3>
+            <p class="sub">Package: <code>com.netracharge.app</code> &middot; Version 0.2.0</p>
+          </div>
+          <span class="badge risk-low">Low Risk</span>
+        </div>
+        <div class="security-meta-grid">
+          <div><strong>Integrity:</strong> <span style="color:#f59e0b">Mismatch Warning</span></div>
+          <div><strong>Min Android:</strong> Android 8.0+ (SDK 26)</div>
+          <div><strong>APK Size:</strong> 0.6 MB</div>
+          <div><strong>Debug Build:</strong> No (Production)</div>
+          <div><strong>Backup Allowed:</strong> No</div>
+          <div><strong>Exported Components:</strong> 1</div>
+          <div><strong>Permissions:</strong> 3 declared</div>
+          <div><strong>Malware Scan:</strong> not scanned</div>
+        </div>
+        <div class="sha-box">SHA-256: <code>b256ae0de52e8f84f9967d0b6c60b5ca9d9504e3b2255fb6e22f5aca7ef77a82</code></div>
+        <div class="card-actions" style="margin-top:12px;">
+          <a class="btn" href="app/charge/">View details &amp; permissions</a>
+          
+        </div>
+      </article>
+    
+      <article class="security-card" data-code="guardian" data-min-sdk="24" data-risk="low-risk">
+        <div class="security-card-header">
+          <div>
+            <h3><a href="app/guardian/">Netra Battery Guardian</a></h3>
+            <p class="sub">Package: <code>com.aistudio.netrabattery.kxmzqr</code> &middot; Version 1.0.3</p>
+          </div>
+          <span class="badge risk-low">Low Risk</span>
+        </div>
+        <div class="security-meta-grid">
+          <div><strong>Integrity:</strong> <span style="color:var(--accent)">Verified SHA-256</span></div>
+          <div><strong>Min Android:</strong> Android 7.0+ (SDK 24)</div>
+          <div><strong>APK Size:</strong> 12.8 MB</div>
+          <div><strong>Debug Build:</strong> No (Production)</div>
+          <div><strong>Backup Allowed:</strong> No</div>
+          <div><strong>Exported Components:</strong> 6</div>
+          <div><strong>Permissions:</strong> 14 declared</div>
+          <div><strong>Malware Scan:</strong> not scanned</div>
+        </div>
+        <div class="sha-box">SHA-256: <code>1ad7431129b86428397a15c5a33f501981ef6d36c81a3d8a971b944c3c118618</code></div>
+        <div class="card-actions" style="margin-top:12px;">
+          <a class="btn" href="app/guardian/">View details &amp; permissions</a>
+          <a class="btn btn2" href="https://github.com/prayagideepak-collab/Netra-Battery-Guardian/releases/tag/v1.0.3" target="_blank" rel="noopener">GitHub Release</a>
+        </div>
+      </article>
+    
+  </section>
+  <section style="margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;">
+    <h2>Changelog Subscriber Feed &amp; RSS</h2>
+    <p class="sub">Subscribe to automated release changelogs and security update notifications via RSS or direct feed URL.</p>
+    <p style="margin-top:12px;"><a class="btn" href="feed.xml" target="_blank" rel="noopener">Download RSS 2.0 Feed (feed.xml)</a></p>
+  </section>
+</main>
+<footer class="site-foot">Netra Ecosystem · Netra by Prayagi Team · <a href="./">Home</a> · <a href="feed.xml">RSS Feed</a> · <a href="legal/">Legal</a></footer>
+<script>
+(function(){
+  var search = document.getElementById('sec-search');
+  var riskFilter = document.getElementById('sec-risk-filter');
+  var sdkFilter = document.getElementById('sec-sdk-filter');
+  var cards = document.querySelectorAll('.security-card');
+
+  function filterCards() {
+    var q = (search.value || '').toLowerCase();
+    var r = riskFilter.value;
+    var s = sdkFilter.value;
+    cards.forEach(function(card) {
+      var text = card.textContent.toLowerCase();
+      var risk = card.getAttribute('data-risk');
+      var sdk = card.getAttribute('data-min-sdk');
+      var matchQ = !q || text.indexOf(q) >= 0;
+      var matchR = r === 'all' || risk === r;
+      var matchS = s === 'all' || parseInt(sdk, 10) >= parseInt(s, 10);
+      card.hidden = !(matchQ && matchR && matchS);
+    });
+  }
+  if (search) search.addEventListener('input', filterCards);
+  if (riskFilter) riskFilter.addEventListener('change', filterCards);
+  if (sdkFilter) sdkFilter.addEventListener('change', filterCards);
+})();
+</script>
+<script src="analytics.js?v=20261103-privacyfix" defer></script>
+</body>
+</html>

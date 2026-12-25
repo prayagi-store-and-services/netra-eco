@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+<channel>
+    <title>Netra Ecosystem Releases &amp; Security Advisories</title>
+    <link>https://prayagi-store-and-services.github.io/netra-eco/</link>
+    <description>Official release announcements, APK integrity SHA-256 checksums, and security audit reports for Netra Ecosystem applications.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 25 Dec 2026 05:16:29 GMT</lastBuildDate>
+    <item>
+      <title>Netra Battery Sentinel Pro (2.2.49) Released</title>
+      <link>https://prayagi-store-and-services.github.io/netra-eco/app/bspn/</link>
+      <guid>https://prayagi-store-and-services.github.io/netra-eco/app/bspn/</guid>
+      <pubDate>Fri, 25 Dec 2026 05:16:29 GMT</pubDate>
+      <description>Android battery and charging readings, heat and charge-target alerts, consent-based power-saving tools, and last observed full-charge session history. Android/OEM limits apply; no guaranteed cooling, battery life or hardware charge cutoff. Missing readings show &quot;Unavailable&quot;. Updates open the exact Netra Ecosystem page; BSPN does not download APKs. Package: com.aistudio.batterysentinel.ntra. SHA-256: 0aad056e516252d33fc6658e442891893f855bfca911e6e4704d0be03f319f49.</description>
+    </item>
+    <item>
+      <title>Netra KBC (1.1.44) Released</title>
+      <link>https://prayagi-store-and-services.github.io/netra-eco/app/kbc/</link>
+      <guid>https://prayagi-store-and-services.github.io/netra-eco/app/kbc/</guid>
+      <pubDate>Fri, 25 Dec 2026 05:16:29 GMT</pubDate>
+      <description>An adaptive 17-question reasoning quiz game for Android. Package: com.aistudio.reasoningquiz.tark. SHA-256: b118587a302e2d0a7a87d9bca5a767064a5b9208970d8e49aa91fc737748022e.</description>
+    </item>
+    <item>
+      <title>Netra Human Safety (1.5.12) Released</title>
+      <link>https://prayagi-store-and-services.github.io/netra-eco/app/hub/</link>
+      <guid>https://prayagi-store-and-services.github.io/netra-eco/app/hub/</guid>
+      <pubDate>Fri, 25 Dec 2026 05:16:29 GMT</pubDate>
+      <description>Android safety dashboard with sensor tools, SOS, earthquake information and official IMD subdivision / NDMA CAP reports matched on the phone. Green reports stay silent; verified Yellow, Orange and Red IMD warnings can notify and speak. Checks are about 30 minutes, subject to Android delays, not every forecast or district nowcast. Beta/testing, not an emergency-service replacement; physical-phone delivery unverified. Updates through Netra Ecosystem only. Package: com.aistudio.netrasensorhub.kxmpzq. SHA-256: 7a4d1a52fc215727a593afa7597849996779f82d22319b45491a106bbadae21b.</description>
+    </item>
+    <item>
+      <title>Netra Privacy Guard (1.4.33) Released</title>
+      <link>https://prayagi-store-and-services.github.io/netra-eco/app/privacy/</link>
+      <guid>https://prayagi-store-and-services.github.io/netra-eco/app/privacy/</guid>
+      <pubDate>Fri, 25 Dec 2026 05:16:29 GMT</pubDate>
+      <description>A dedicated privacy app for microphone and camera transparency. Package: com.aistudio.sensorguard.prvsec. SHA-256: eb8d7eadd3753f72409f80ae307aeb75286be63c8b554a41a3b9d417b77338e1.</description>
+    </item>
+    <item>
+      <title>Netra Trikaal (1.0.24) Released</title>
+      <link>https://prayagi-store-and-services.github.io/netra-eco/app/trikaal/</link>
+      <guid>https://prayagi-store-and-services.github.io/netra-eco/app/trikaal/</guid>
+      <pubDate>Fri, 25 Dec 2026 05:16:29 GMT</pubDate>
+      <description>On-device kundli, dasha, transits, a daily panchang card and rashifal from your saved birth profile. Hindi and English. Traditional interpretations, not scientific certainty or medical, legal or financial advice. Updates open the exact Trikaal page in Netra Ecosystem; Trikaal does not download APKs. Package: com.prayagi.netratrikaal. SHA-256: 2a3b24c55ef7086dd52bc12d27d627d77f316d36b120f90ea88af210e26ea0c7.</description>
+    </item>
+    <item>
+      <title>Netra Player (1.1.24) Released</title>
+      <link>https://prayagi-store-and-services.github.io/netra-eco/app/player/</link>
+      <guid>https://prayagi-store-and-services.github.io/netra-eco/app/player/</guid>
+      <pubDate>Fri, 25 Dec 2026 05:16:29 GMT</pubDate>
+      <description>Plays supported local video and audio files chosen on this phone. Optional usage reporting needs explicit opt-in; crash reports are previewed and sent only after a tap through FormSubmit HTTPS, not file-level E2EE. Updates through Netra Ecosystem; no package-install permission. Package: com.prayagi.netraplayer. SHA-256: d5933cb9f2497b2c373f2c9d1fc8191221fb98f962cb19d8e8cb00efe9be4561.</description>
+    </item>
+    <item>
+      <title>Netra Ecosystem (1.3.4) Released</title>
+      <link>https://prayagi-store-and-services.github.io/netra-eco/app/eco/</link>
+      <guid>https://prayagi-store-and-services.github.io/netra-eco/app/eco/</guid>
+      <pubDate>Fri, 25 Dec 2026 05:16:29 GMT</pubDate>
+      <description>Browse Netra apps in compact rows and dedicated app details. Known installed apps with verified newer releases appear in Updates; Update all queues checked downloads, then Android confirms each install. Package checks stay on the phone. Unknown data stays Unknown; no invented ratings or all-app inventory scan. Package: com.prayagi.netraeco. SHA-256: 0029aa57d2fe9b18ca2c53032e4df5fd7ee8eeadc65c92781853d890a5f12ba2.</description>
+    </item>
+    <item>
+      <title>Netra Sentinel Lite (0.2.0) Released</title>
+      <link>https://prayagi-store-and-services.github.io/netra-eco/app/charge/</link>
+      <guid>https://prayagi-store-and-services.github.io/netra-eco/app/charge/</guid>
+      <pubDate>Fri, 25 Dec 2026 05:16:29 GMT</pubDate>
+      <description>A very small free app that speaks four things: Connected, Disconnected, Full charge and Low battery (15% by default, adjustable). For Android, with a Shortcuts setup guide for iPhone. Package: com.netracharge.app. SHA-256: b256ae0de52e8f84f9967d0b6c60b5ca9d9504e3b2255fb6e22f5aca7ef77a82.</description>
+    </item>
+    <item>
+      <title>Netra Battery Guardian (1.0.3) Released</title>
+      <link>https://prayagi-store-and-services.github.io/netra-eco/app/guardian/</link>
+      <guid>https://prayagi-store-and-services.github.io/netra-eco/app/guardian/</guid>
+      <pubDate>Fri, 25 Dec 2026 05:16:29 GMT</pubDate>
+      <description>Local battery and temperature observations, history, private report export and two home-screen widgets. Unsupported numeric data stays blank. No invented capacity, battery-health scores, Doze savings or storage categories. No guaranteed cooling, battery-life gain or Android OS security patches. Package: com.aistudio.netrabattery.kxmzqr. SHA-256: 1ad7431129b86428397a15c5a33f501981ef6d36c81a3d8a971b944c3c118618.</description>
+    </item>
+</channel>
+</rss>
