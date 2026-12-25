@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-25T15:47:00Z",
+  "generatedAt": "2026-12-25T15:40:00Z",
   "method": "AndroidManifest.xml read directly from each release APK by scripts/apk-analyze.py. Manifest facts only.",
   "notScanned": "No malware or code scan was run on these files. Where no analysis exists the site says NOT SCANNED.",
   "apps": {
@@ -178,15 +178,15 @@
     },
     "trikaal": {
       "name": "Netra Trikaal",
-      "tag": "v1.0.24",
+      "tag": "v1.0.26",
       "repo": "prayagi-store-and-services/netra-trikaal",
-      "releaseUrl": "https://github.com/prayagi-store-and-services/netra-trikaal/releases/tag/v1.0.24",
+      "releaseUrl": "https://github.com/prayagi-store-and-services/netra-trikaal/releases/tag/v1.0.26",
       "analysis": {
-        "sha256": "2a3b24c55ef7086dd52bc12d27d627d77f316d36b120f90ea88af210e26ea0c7",
-        "size": 8615033,
+        "sha256": "1752735c790894efc337611dc56169cb1a7b22874fbb30438fb44b8b9f07fcaa",
+        "size": 8664585,
         "package": "com.prayagi.netratrikaal",
-        "versionName": "1.0.24",
-        "versionCode": 25,
+        "versionName": "1.0.26",
+        "versionCode": 27,
         "minSdk": 26,
         "targetSdk": 36,
         "debuggable": false,
