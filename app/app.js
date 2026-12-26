@@ -51,11 +51,27 @@
     return x;
   }
 
-  // Hydrate resilient icon image if data-icon is present
+  // Icons are our own published assets. Only a URL that resolves to this site's own
+  // https origin is accepted; any other scheme (javascript:, data:, vbscript:), another
+  // host, or an unparseable string is dropped, so the CSS initials fallback stays.
+  var ICON_ORIGIN = "https://prayagi-store-and-services.github.io";
+  function safeIconSrc(raw) {
+    var u = String(raw == null ? "" : raw).trim();
+    if (!u || u.length > 512) return "";
+    if (/[\s<>"'`\\]/.test(u)) return "";
+    var abs;
+    try { abs = new URL(u, document.baseURI); } catch (_) { return ""; }
+    if (abs.protocol !== "https:") return "";
+    if (abs.origin !== ICON_ORIGIN && abs.origin !== window.location.origin) return "";
+    return abs.href;
+  }
+
+  // Hydrate resilient icon image if data-icon is present and safe
   var iconWrap = m.querySelector(".app-icon");
-  if (iconWrap && iconSrc) {
+  var iconUrl = safeIconSrc(iconSrc);
+  if (iconWrap && iconUrl) {
     var img = document.createElement("img");
-    img.src = iconSrc;
+    img.src = iconUrl;
     img.alt = appName + " icon";
     img.referrerPolicy = "no-referrer";
     img.addEventListener("load", function () { iconWrap.classList.add("has-img"); });
