@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-25T09:30:00Z",
+  "generatedAt": "2027-01-02T06:10:53Z",
   "note": "Generated from the bytes this site serves. A served file whose SHA-256 does not match its release record is blocked, never offered.",
   "pins": {
     "netra-hub": {
@@ -9,6 +9,13 @@
       "size": 4472058,
       "digest": "sha256:f30a94b4441ab18181862f08f8e65c71bd0df43dd3c0ae9a8cfde70b308e579b",
       "url": "https://github.com/prayagi-store-and-services/netra-hub/releases/download/v1.5.13/app-release.apk"
+    },
+    "bspn": {
+      "tag": "v2.2.51",
+      "asset": "BSPN-v2.2.51.apk",
+      "size": 17770772,
+      "digest": "sha256:55a0d1fd970b06c742f90adba2f10a14308f303efed4ada4d442ba58c83e1191",
+      "url": "https://github.com/prayagi-store-and-services/-Battery-Sentinel-Pro-Netra/releases/download/v2.2.51/BSPN-v2.2.51.apk"
     }
   },
   "served": {

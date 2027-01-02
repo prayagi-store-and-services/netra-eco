@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-25T15:40:00Z",
+  "generatedAt": "2027-01-02T06:10:53Z",
   "method": "AndroidManifest.xml read directly from each release APK by scripts/apk-analyze.py. Manifest facts only.",
   "notScanned": "No malware or code scan was run on these files. Where no analysis exists the site says NOT SCANNED.",
   "apps": {
@@ -93,15 +93,15 @@
     },
     "bspn": {
       "name": "Netra Battery Sentinel Pro",
-      "tag": "v2.2.50",
+      "tag": "v2.2.51",
       "repo": "prayagi-store-and-services/-Battery-Sentinel-Pro-Netra",
-      "releaseUrl": "https://github.com/prayagi-store-and-services/-Battery-Sentinel-Pro-Netra/releases/tag/v2.2.50",
+      "releaseUrl": "https://github.com/prayagi-store-and-services/-Battery-Sentinel-Pro-Netra/releases/tag/v2.2.51",
       "analysis": {
-        "sha256": "f11030747f3724397572af5fb3aebb64d6316751dc587947a5a1c82be80ba190",
-        "size": 17770776,
+        "sha256": "55a0d1fd970b06c742f90adba2f10a14308f303efed4ada4d442ba58c83e1191",
+        "size": 17770772,
         "package": "com.aistudio.batterysentinel.ntra",
-        "versionName": "2.2.50",
-        "versionCode": 130,
+        "versionName": "2.2.51",
+        "versionCode": 131,
         "minSdk": 24,
         "targetSdk": 36,
         "debuggable": false,
@@ -136,7 +136,7 @@
         "manifestParsed": true,
         "malwareScan": "not scanned"
       },
-      "releaseDigestPrefix": "sha256:0aad056e51625",
+      "releaseDigestPrefix": "sha256:55a0d1fd970b0",
       "digestMatchesRelease": true
     },
     "player": {
