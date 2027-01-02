@@ -7,7 +7,6 @@
   var code = m.getAttribute("data-code"), repo = m.getAttribute("data-repo") || "";
   var dlOverride = m.getAttribute("data-download") || "", latestUrl = m.getAttribute("data-latest") || "";
   var appName = m.getAttribute("data-name") || code;
-  var iconSrc = m.getAttribute("data-icon") || "";
   if (!/^[a-z0-9]{2,12}$/.test(code)) return;
   if (repo && !/^prayagi-store-and-services\/[A-Za-z0-9._-]+$/.test(repo)) return;
   if (!repo && !dlOverride) return;
@@ -51,16 +50,44 @@
     return x;
   }
 
-  // Hydrate resilient icon image if data-icon is present
+  // The icon URL comes from this page's own markup, so it is still checked before it is used:
+  // a path on this site, or this site's own Pages host, is loaded; any other host or scheme
+  // (another domain, http:, data:, javascript:, //host) is skipped instead of fetched.
+  function safeIconUrl(value) {
+    var raw = String(value || "").trim();
+    if (!raw || /[\s\\]/.test(raw)) return "";
+    if (raw.slice(0, 2) === "//") return "";
+    if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) {
+      return /^https:\/\/prayagi-store-and-services\.github\.io\//i.test(raw) ? raw : "";
+    }
+    return raw.charAt(0) === "/" || raw.charAt(0) === "." ? raw : "";
+  }
+
+  // The icon comes from the site's own catalog (projects.json) by app code, not from a markup
+  // attribute, and it still passes safeIconUrl(). If the catalog or the icon is missing the
+  // initials already in the markup stay visible, so the layout never collapses.
+  function iconFromCatalog(catalog, code) {
+    if (!catalog || !Array.isArray(catalog.projects)) return "";
+    for (var i = 0; i < catalog.projects.length; i++) {
+      var project = catalog.projects[i];
+      if (project && project.code === code) return safeIconUrl(project.icon || "");
+    }
+    return "";
+  }
+
   var iconWrap = m.querySelector(".app-icon");
-  if (iconWrap && iconSrc) {
-    var img = document.createElement("img");
-    img.src = iconSrc;
-    img.alt = appName + " icon";
-    img.referrerPolicy = "no-referrer";
-    img.addEventListener("load", function () { iconWrap.classList.add("has-img"); });
-    img.addEventListener("error", function () { img.remove(); });
-    iconWrap.appendChild(img);
+  if (iconWrap) {
+    fetchJSON("../../projects.json", { ttlMs: 600000 }).then(function (catalog) {
+      var iconUrl = iconFromCatalog(catalog, code);
+      if (!iconUrl) return;
+      var img = document.createElement("img");
+      img.src = iconUrl;
+      img.alt = appName + " icon";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("load", function () { iconWrap.classList.add("has-img"); });
+      img.addEventListener("error", function () { img.remove(); });
+      iconWrap.appendChild(img);
+    });
   }
 
   // Security and permissions: built only from data/apk-analysis.json, which scripts/apk-analyze.py

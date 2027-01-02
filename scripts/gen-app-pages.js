@@ -209,7 +209,7 @@ ${structuredData(p)}
     <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch color theme"><span data-theme-label>Light</span></button>
   </div>
 </header>
-<main id="app" data-code="${esc(p.code)}" data-repo="${esc(p.id === 'netra-battery-guardian' ? '' : (p.repo || ''))}" data-name="${esc(p.name)}" data-icon="${esc(p.icon || '')}"${p.download ? ` data-download="${esc(p.download)}"` : ''}${p.download && p.latestJson ? ` data-latest="${esc(p.latestJson)}"` : ''}>
+<main id="app" data-code="${esc(p.code)}" data-repo="${esc(p.id === 'netra-battery-guardian' ? '' : (p.repo || ''))}" data-name="${esc(p.name)}"${p.download ? ` data-download="${esc(p.download)}"` : ''}${p.download && p.latestJson ? ` data-latest="${esc(p.latestJson)}"` : ''}>
   <p class="back"><a href="../../">&larr; Back to Netra Ecosystem</a></p>
   <article class="app-hero">
     <div class="app-hero-head">
